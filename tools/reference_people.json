@@ -288,6 +288,22 @@
     "median": 68
   },
   {
+    "name": "Matt Pocock",
+    "score": 68,
+    "grade": "Marked",
+    "dimensions": {
+      "rigour": 8.6,
+      "architecture": 6.5,
+      "judgment": 6.1,
+      "transmission": 6.0
+    },
+    "repos": 4,
+    "focus": 0.265,
+    "consistency": 0.649,
+    "best": 70,
+    "median": 62
+  },
+  {
     "name": "Anthony Sottile",
     "score": 67,
     "grade": "Marked",

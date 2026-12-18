@@ -51,6 +51,16 @@ PEOPLE = [
     ("Kent C. Dodds", None, ["kentcdodds__match-sorter"]),
     ("Guillermo Rauch", None, ["socketio__socket.io"]),
     ("Rich Hickey", None, ["clojure__clojure"]),
+    # Added 2026-12-18, measured against spec 0.8.0 (the spec REFERENCE uses),
+    # not the current scanner, so his number is comparable with everyone above.
+    ("Matt Pocock", None,
+     ["mattpocock__ts-reset", "mattpocock__evalite", "mattpocock__sandcastle",
+      "mattpocock__ts-error-translator"]),
+    # NOT MEASURABLE, deliberately absent: Lauren Tan (poteto, pstack). Her current
+    # work is in cursor/plugins, a TEAM repo, where her commits carry a GitHub
+    # noreply address this harness ignores and 604 commits are authored by
+    # "Cursor Agent". Scoring that repo would score the Cursor team. The one repo
+    # she clearly dominates is poteto/ember-crumbly (2021). See reference.py.
 ]
 
 

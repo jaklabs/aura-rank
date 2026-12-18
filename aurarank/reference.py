@@ -29,6 +29,11 @@ Caveats that belong with the numbers:
   * Only portfolios where all four dimensions could be measured are included.
     C and Java repositories score on three and are not comparable, so Rich
     Hickey and Salvatore Sanfilippo are absent rather than misrepresented.
+  * Agent-era developers can fall outside this method entirely. Lauren Tan
+    (pstack) is absent: her current work lives in a team repository where
+    her commits carry a GitHub noreply address and most commits are authored
+    by "Cursor Agent". Identity here is the commit author, and when agents
+    write the commits that identity no longer points at a person.
   * A low score is not a low opinion. Teaching artifacts like nanoGPT are
     deliberately unmaintained minimal code -- scoring them low on maintenance
     discipline is the tool working, not a judgement of the author.
@@ -56,6 +61,14 @@ class Ref(NamedTuple):
 MEASURED_AT = "2026-08-29"
 SPEC = "0.8.0"
 
+# Entries measured AFTER MEASURED_AT. Same SPEC -- the harness was run against the
+# 0.8.0 scanner (commit 4d4b573^), not the current one, so these numbers sit on
+# the same scale as the rest. A later date is a different fact from a different
+# spec, and only the second would make a side-by-side comparison meaningless.
+MEASURED_LATER: dict[str, str] = {
+    "Matt Pocock": "2026-12-18",
+}
+
 REFERENCE: list[Ref] = [
     Ref('Hynek Schlawack', 86, 10.0, 5.8, 9.2, 9.2, 2),
     Ref('David Lord', 85, 9.9, 7.3, 7.9, 8.8, 4),
@@ -75,6 +88,7 @@ REFERENCE: list[Ref] = [
     Ref('Colin McDonnell', 72, 9.1, 7.4, 7.3, 4.9, 1),
     Ref('Luke Edwards', 70, 8.4, 8.2, 5.0, 6.6, 3),
     Ref('Mitchell Hashimoto', 68, 4.7, 7.7, 10.0, 4.9, 1),
+    Ref('Matt Pocock', 68, 8.6, 6.5, 6.1, 6.0, 4),
     Ref('Anthony Sottile', 67, 9.9, 6.1, 7.2, 3.7, 2),
     Ref('Fabrice Bellard', 59, 4.9, 7.1, 7.8, 3.8, 1),
     Ref('Andrej Karpathy', 44, 1.5, 4.8, 4.6, 6.9, 3),
@@ -127,6 +141,7 @@ CONSIDERED: dict[str, tuple[str, ...]] = {
     'Colin McDonnell': ('colinhacks__zod',),
     'Luke Edwards': ('lukeed__clsx', 'lukeed__polka', 'lukeed__uvu',),
     'Mitchell Hashimoto': ('mitchellh__libxev',),
+    'Matt Pocock': ('mattpocock__ts-reset', 'mattpocock__evalite', 'mattpocock__sandcastle', 'mattpocock__ts-error-translator',),
     'Anthony Sottile': ('asottile__pyupgrade', 'asottile__add-trailing-comma',),
     'Fabrice Bellard': ('bellard__quickjs',),
     'Andrej Karpathy': ('karpathy__nanoGPT', 'karpathy__micrograd', 'karpathy__minGPT', 'karpathy__nn-zero-to-hero',),
@@ -159,5 +174,6 @@ def roster() -> list[dict]:
             "craft": r.craft,
             "repos_scored": r.repos,
             "considered": list(CONSIDERED.get(r.name, ())),
+            "measured_at": MEASURED_LATER.get(r.name, MEASURED_AT),
         })
     return rows
