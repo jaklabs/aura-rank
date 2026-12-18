@@ -119,6 +119,49 @@ def test_no_tests_means_unmeasured_not_zero():
     assert langs.test_quality(langs.analyze_tests_python("x = 1"), source_modules=10) is None
 
 
+
+NODE_TEST = """
+const { test } = require('node:test');
+const assert = require('node:assert');
+const { handler } = require('../lambda/machine-auth');
+import { sign } from '../lib/sign.ts';
+const later = await import('./helpers/clock.mjs');
+// const ghost = require('../not/a/real/import');
+test('a missing token is refused, never waved through', async () => {
+  assert.equal(handler({}).statusCode, 401);
+  assert.ok(!handler({}).body.includes('secret'));
+  assert.strict.deepEqual(sign('a'), sign('a'));
+});
+test('a valid token passes', () => {
+  assert.notEqual(handler({ token: 'x' }).statusCode, 401);
+  expect(sign('b')).toBe(sign('b'));
+});
+"""
+
+
+def test_node_assert_style_counts_as_assertions():
+    """Regression, 2026-12-18: `assert.equal(` was invisible -- only `assert(` and
+    `expect(` matched -- so this fleet's node:test suites all read 0 assertions."""
+    a = langs.analyze_tests_js(NODE_TEST)
+    assert a["test_fns"] == 2, a
+    assert a["assertions"] == 5, a
+
+
+def test_relative_imports_are_distinct_local_modules():
+    """Regression: module paths were read from blanked code (empty), and keyed by
+    split('/')[0], which made every relative import the same module, '..'."""
+    a = langs.analyze_tests_js(NODE_TEST)
+    assert a["modules"] == {"lambda/machine-auth", "lib/sign", "helpers/clock"}, a["modules"]
+
+
+def test_an_import_inside_a_comment_does_not_count():
+    assert "not/a/real/import" not in langs.analyze_tests_js(NODE_TEST)["modules"]
+
+
+def test_packages_are_not_counted_as_the_repos_modules():
+    mods = langs.analyze_tests_js(NODE_TEST)["modules"]
+    assert not any("node:" in m or m in ("node:test", "node:assert") for m in mods), mods
+
 if __name__ == "__main__":
     fails = 0
     for name, fn in sorted(globals().items()):

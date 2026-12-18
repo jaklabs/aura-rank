@@ -271,3 +271,26 @@ to its current default branch and scored twice, so each move splits into its two
 Matt Pocock was first measured today, so his August column is his 0.8.0 score on today's code.
 Largest code-driven moves: Feross Aboukhadijeh -9, Fabrice Bellard -5, Ned Batchelder -4,
 Rich Harris +3. Largest spec-driven: Bellard, Ned Batchelder, Rich Harris and Matt Pocock -4.
+
+
+## Spec 0.10.1, 2026-12-18: the JS/TS test analyzer could not see node:test
+
+`assert.equal(...)`-style assertions were not counted (only `assert(`/`expect(`), and
+module reach read empty for every relative import. Fleet effect: test depth on Node-style
+suites rose sharply, e.g. morrell-crm 0.35 -> 0.86, ballast-payments 0.35 -> 1.0.
+Reference set re-measured on the same corpus the same day; movers:
+
+| Person | 0.10.0 | 0.10.1 |
+|---|---|---|
+| Matteo Collina | 82 | 83 |
+| Sindre Sorhus | 78 | 79 |
+| Rich Harris | 77 | 76 |
+| Guillermo Rauch | 73 | 74 |
+| Feross Aboukhadijeh | 72 | 73 |
+| Luke Edwards | 71 | 72 |
+| Matt Pocock | 64 | 65 |
+
+Two judgment moves (Rich Harris 7.3 -> 7.0, Ned Batchelder 7.1 -> 7.0) are NOT this fix:
+`revisit_ratio` reads a git window counted back from now, so a re-run hours later shifts it.
+Known, unfixed limitation: a suite built on a home-made `check(name, cond)` helper (verdikt)
+has no test functions or assert calls to see, and reads as near-zero depth.

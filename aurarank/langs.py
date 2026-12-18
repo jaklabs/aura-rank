@@ -314,7 +314,28 @@ _EDGE = re.compile(
     r"|pytest\.raises|toThrow|Error|Exception|invalid|missing|absent|negative"
     r"|zero|boundary|duplicate|conflict|timeout|malformed|stale|never|not_|no_"
     r"|without|fails|failure|wrong|corrupt|unclear|ambiguous)\b", re.I)
-_JS_ASSERT = re.compile(r"\b(expect|assert|should|t\.(?:is|deepEqual|throws|truthy))\s*\(")
+# `assert(?:\.\w+)*` -- not just `assert(` -- because Node's built-in runner is
+# written `assert.equal(...)`, `assert.ok(...)`, `assert.strict.deepEqual(...)`.
+# The bare form missed every one: jaklabs-website's machine-auth.test.ts held 18
+# real assertions and scored ZERO, and every TypeScript repo in the fleet sat on
+# the same 0.35 depth floor. A missing measurement read as "tests assert nothing".
+_JS_ASSERT = re.compile(r"\b(?:expect|assert|should)(?:\.\w+)*\s*\("
+                        r"|\bt\.(?:is|deepEqual|throws|truthy)\s*\(")
+# Only RELATIVE imports are the repo's own modules. A package name (node:test,
+# react) is not part of "how much of the package the suite touches".
+_JS_LOCAL_IMPORT = re.compile(
+    r"(?:\bfrom\s+|\brequire\s*\(\s*|\bimport\s*\(\s*|^[ \t]*import\s+)"
+    r"['\"](\.{1,2}/[^'\"]+)['\"]", re.M)
+
+
+def _js_local_module(spec: str) -> str:
+    """'../src/shared/schema.js' -> 'src/shared/schema': one key per local file.
+
+    The old key was spec.split('/')[0], which turns EVERY relative import into
+    '..' or '.' -- so a suite touching forty modules reached one."""
+    parts = [x for x in spec.split("/") if x not in (".", "..", "")]
+    key = "/".join(parts)
+    return re.sub(r"\.(?:[cm]?[jt]sx?)$", "", key)
 
 
 def analyze_tests_python(src: str) -> dict:
@@ -359,9 +380,13 @@ def analyze_tests_js(src: str) -> dict:
     fns = len(re.findall(r"\b(?:it|test)\s*\(", code))
     asserts = len(_JS_ASSERT.findall(code))
     edges = len(_EDGE.findall(src))
-    mods = set(re.findall(r"(?:from\s+|require\()\s*['\"]([^'\"]+)", code))
+    # Module paths live in string literals, which _blank_noncode erased -- that is
+    # why reach read EMPTY. Match the raw source, then keep a match only where its
+    # keyword survived blanking: an import quoted inside a comment does not count.
+    mods = {_js_local_module(m.group(1)) for m in _JS_LOCAL_IMPORT.finditer(src)
+            if not code[m.start():m.start() + 1].isspace()}
     return {"test_fns": fns, "assertions": asserts,
-            "edge_fns": min(fns, edges), "modules": {m.split("/")[0] for m in mods}}
+            "edge_fns": min(fns, edges), "modules": mods}
 
 
 def test_quality(acc: dict, source_modules: int) -> dict | None:
