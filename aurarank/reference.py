@@ -58,40 +58,38 @@ class Ref(NamedTuple):
         """Architecture and judgment: what the code is like."""
         return round((self.architecture + self.judgment) / 2, 2)
 
-MEASURED_AT = "2026-08-29"
-SPEC = "0.8.0"
+MEASURED_AT = "2026-12-18"
+SPEC = "0.10.0"
 
-# Entries measured AFTER MEASURED_AT. Same SPEC -- the harness was run against the
-# 0.8.0 scanner (commit 4d4b573^), not the current one, so these numbers sit on
-# the same scale as the rest. A later date is a different fact from a different
-# spec, and only the second would make a side-by-side comparison meaningless.
-MEASURED_LATER: dict[str, str] = {
-    "Matt Pocock": "2026-12-18",
-}
+# Re-measured 2026-12-18: every repository fetched to its current default branch,
+# then scored by the SAME scanner users are scored by. Until then the set was
+# spec 0.8.0 (Aug 2026) while the scanner was 0.10.0, so a user's position was
+# computed across two versions of the rubric. tools/CALIBRATION.md has the
+# per-person split of how much each score moved from code vs. from spec.
 
 REFERENCE: list[Ref] = [
-    Ref('Hynek Schlawack', 86, 10.0, 5.8, 9.2, 9.2, 2),
-    Ref('David Lord', 85, 9.9, 7.3, 7.9, 8.8, 4),
-    Ref('Matteo Collina', 83, 10.0, 8.2, 8.0, 7.1, 1),
-    Ref('Feross Aboukhadijeh', 83, 10.0, 8.5, 7.8, 7.0, 1),
-    Ref('Sebastian Ramirez', 82, 9.9, 8.0, 7.7, 7.1, 4),
-    Ref('Will McGugan', 82, 8.8, 7.0, 8.0, 9.2, 2),
-    Ref('Tom Christie', 80, 9.6, 7.1, 7.4, 7.8, 2),
-    Ref('Sindre Sorhus', 80, 10.0, 7.4, 8.3, 6.3, 4),
-    Ref('Simon Willison', 79, 9.8, 5.0, 8.7, 8.1, 4),
-    Ref('Ned Batchelder', 79, 10.0, 4.5, 7.7, 9.3, 1),
-    Ref('Rich Harris', 78, 10.0, 6.0, 6.3, 8.8, 2),
-    Ref('TJ Holowaychuk', 78, 10.0, 7.9, 8.5, 4.9, 1),
-    Ref('Guillermo Rauch', 75, 8.4, 8.2, 6.2, 7.2, 1),
-    Ref('Armin Ronacher', 74, 8.3, 6.6, 7.1, 7.7, 2),
-    Ref('Kent C. Dodds', 73, 8.1, 7.7, 6.4, 7.0, 1),
-    Ref('Colin McDonnell', 72, 9.1, 7.4, 7.3, 4.9, 1),
-    Ref('Luke Edwards', 70, 8.4, 8.2, 5.0, 6.6, 3),
-    Ref('Mitchell Hashimoto', 68, 4.7, 7.7, 10.0, 4.9, 1),
-    Ref('Matt Pocock', 68, 8.6, 6.5, 6.1, 6.0, 4),
-    Ref('Anthony Sottile', 67, 9.9, 6.1, 7.2, 3.7, 2),
-    Ref('Fabrice Bellard', 59, 4.9, 7.1, 7.8, 3.8, 1),
-    Ref('Andrej Karpathy', 44, 1.5, 4.8, 4.6, 6.9, 3),
+    Ref('Will McGugan', 84, 9.0, 7.1, 8.1, 9.3, 2),
+    Ref('Hynek Schlawack', 83, 9.8, 5.8, 9.2, 8.5, 2),
+    Ref('David Lord', 82, 9.7, 7.3, 8.1, 7.8, 4),
+    Ref('Matteo Collina', 82, 9.4, 8.2, 8.0, 7.3, 1),
+    Ref('Sebastian Ramirez', 81, 9.6, 8.1, 7.6, 7.3, 4),
+    Ref('Tom Christie', 80, 9.7, 7.1, 7.5, 7.8, 2),
+    Ref('TJ Holowaychuk', 79, 9.5, 7.9, 8.9, 5.2, 1),
+    Ref('Sindre Sorhus', 78, 9.3, 7.8, 7.8, 6.4, 4),
+    Ref('Rich Harris', 77, 9.3, 6.3, 7.3, 7.8, 2),
+    Ref('Armin Ronacher', 77, 8.5, 7.9, 7.1, 7.3, 2),
+    Ref('Simon Willison', 76, 9.7, 5.3, 7.9, 7.4, 4),
+    Ref('Kent C. Dodds', 74, 8.4, 7.7, 6.3, 7.2, 1),
+    Ref('Colin McDonnell', 73, 9.2, 7.5, 7.4, 5.2, 1),
+    Ref('Guillermo Rauch', 73, 8.6, 8.3, 6.6, 5.8, 1),
+    Ref('Feross Aboukhadijeh', 72, 9.3, 8.5, 4.0, 7.2, 1),
+    Ref('Ned Batchelder', 71, 9.8, 4.5, 7.1, 7.1, 1),
+    Ref('Luke Edwards', 71, 8.5, 8.2, 4.8, 6.8, 3),
+    Ref('Mitchell Hashimoto', 70, 5.4, 7.7, 9.8, 5.2, 1),
+    Ref('Anthony Sottile', 66, 9.3, 6.1, 7.1, 4.2, 2),
+    Ref('Matt Pocock', 64, 8.3, 6.5, 5.6, 5.3, 4),
+    Ref('Fabrice Bellard', 50, 5.0, 5.6, 7.6, 1.9, 1),
+    Ref('Andrej Karpathy', 46, 1.8, 4.8, 4.6, 7.1, 3),
 ]
 
 def position(score: int) -> dict:
@@ -174,6 +172,6 @@ def roster() -> list[dict]:
             "craft": r.craft,
             "repos_scored": r.repos,
             "considered": list(CONSIDERED.get(r.name, ())),
-            "measured_at": MEASURED_LATER.get(r.name, MEASURED_AT),
+            "measured_at": MEASURED_AT,
         })
     return rows

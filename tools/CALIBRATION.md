@@ -235,3 +235,39 @@ which is most software, is invisible to any sampler by construction.
 
 One operational note: GitHub search allows roughly 30 queries a minute. The
 sampler slept 1 second between them and got rate-limited; it now sleeps 2.5.
+
+
+## Re-measure, 2026-12-18 (spec 0.8.0 -> 0.10.0, code fetched to current)
+
+The reference set had been measured once, at spec 0.8.0 on 2026-08-29, while users were
+scored at 0.10.0 -- a position computed across two rubrics. Every repository was fetched
+to its current default branch and scored twice, so each move splits into its two causes.
+
+| Person | Aug (0.8.0) | Dec code, 0.8.0 | Dec code, 0.10.0 | from code | from spec |
+|---|---|---|---|---|---|
+| Will McGugan | 82 | 83 | 84 | +1 | +1 |
+| Hynek Schlawack | 86 | 86 | 83 | +0 | -3 |
+| David Lord | 85 | 85 | 82 | +0 | -3 |
+| Matteo Collina | 83 | 83 | 82 | +0 | -1 |
+| Sebastian Ramirez | 82 | 82 | 81 | +0 | -1 |
+| Tom Christie | 80 | 80 | 80 | +0 | +0 |
+| TJ Holowaychuk | 78 | 79 | 79 | +1 | +0 |
+| Sindre Sorhus | 80 | 80 | 78 | +0 | -2 |
+| Rich Harris | 78 | 81 | 77 | +3 | -4 |
+| Armin Ronacher | 74 | 76 | 77 | +2 | +1 |
+| Simon Willison | 79 | 78 | 76 | -1 | -2 |
+| Kent C. Dodds | 73 | 73 | 74 | +0 | +1 |
+| Colin McDonnell | 72 | 72 | 73 | +0 | +1 |
+| Guillermo Rauch | 75 | 76 | 73 | +1 | -3 |
+| Feross Aboukhadijeh | 83 | 74 | 72 | -9 | -2 |
+| Ned Batchelder | 79 | 75 | 71 | -4 | -4 |
+| Luke Edwards | 70 | 70 | 71 | +0 | +1 |
+| Mitchell Hashimoto | 68 | 68 | 70 | +0 | +2 |
+| Anthony Sottile | 67 | 67 | 66 | +0 | -1 |
+| Matt Pocock | 68 | 68 | 64 | +0 | -4 |
+| Fabrice Bellard | 59 | 54 | 50 | -5 | -4 |
+| Andrej Karpathy | 44 | 44 | 46 | +0 | +2 |
+
+Matt Pocock was first measured today, so his August column is his 0.8.0 score on today's code.
+Largest code-driven moves: Feross Aboukhadijeh -9, Fabrice Bellard -5, Ned Batchelder -4,
+Rich Harris +3. Largest spec-driven: Bellard, Ned Batchelder, Rich Harris and Matt Pocock -4.

@@ -1,354 +1,354 @@
 [
   {
-    "name": "Hynek Schlawack",
-    "score": 86,
+    "name": "Will McGugan",
+    "score": 84,
     "grade": "Sovereign",
     "dimensions": {
-      "rigour": 10.0,
+      "rigour": 9.0,
+      "architecture": 7.1,
+      "judgment": 8.1,
+      "transmission": 9.3
+    },
+    "repos": 2,
+    "focus": 0.5,
+    "consistency": 0.977,
+    "best": 88,
+    "median": 84
+  },
+  {
+    "name": "Hynek Schlawack",
+    "score": 83,
+    "grade": "Sovereign",
+    "dimensions": {
+      "rigour": 9.8,
       "architecture": 5.8,
       "judgment": 9.2,
-      "transmission": 9.2
+      "transmission": 8.5
     },
     "repos": 2,
     "focus": 0.501,
     "consistency": 0.981,
-    "best": 90,
-    "median": 85
-  },
-  {
-    "name": "David Lord",
-    "score": 85,
-    "grade": "Sovereign",
-    "dimensions": {
-      "rigour": 9.9,
-      "architecture": 7.3,
-      "judgment": 7.9,
-      "transmission": 8.8
-    },
-    "repos": 4,
-    "focus": 0.254,
-    "consistency": 0.987,
     "best": 87,
     "median": 83
   },
   {
-    "name": "Matteo Collina",
-    "score": 83,
+    "name": "David Lord",
+    "score": 82,
     "grade": "Sovereign",
     "dimensions": {
-      "rigour": 10.0,
+      "rigour": 9.7,
+      "architecture": 7.3,
+      "judgment": 8.1,
+      "transmission": 7.8
+    },
+    "repos": 4,
+    "focus": 0.254,
+    "consistency": 0.987,
+    "best": 84,
+    "median": 80
+  },
+  {
+    "name": "Matteo Collina",
+    "score": 82,
+    "grade": "Sovereign",
+    "dimensions": {
+      "rigour": 9.4,
       "architecture": 8.2,
       "judgment": 8.0,
-      "transmission": 7.1
+      "transmission": 7.3
     },
     "repos": 1,
     "focus": 1.0,
     "consistency": 1.0,
-    "best": 83,
-    "median": 83
-  },
-  {
-    "name": "Feross Aboukhadijeh",
-    "score": 83,
-    "grade": "Sovereign",
-    "dimensions": {
-      "rigour": 10.0,
-      "architecture": 8.5,
-      "judgment": 7.8,
-      "transmission": 7.0
-    },
-    "repos": 1,
-    "focus": 1.0,
-    "consistency": 0.803,
-    "best": 83,
-    "median": 83
+    "best": 82,
+    "median": 82
   },
   {
     "name": "Sebastian Ramirez",
-    "score": 82,
+    "score": 81,
     "grade": "Sovereign",
     "dimensions": {
-      "rigour": 9.9,
-      "architecture": 8.0,
-      "judgment": 7.7,
-      "transmission": 7.1
+      "rigour": 9.6,
+      "architecture": 8.1,
+      "judgment": 7.6,
+      "transmission": 7.3
     },
     "repos": 4,
-    "focus": 0.268,
+    "focus": 0.269,
     "consistency": 1.0,
-    "best": 86,
-    "median": 76
-  },
-  {
-    "name": "Will McGugan",
-    "score": 82,
-    "grade": "Sovereign",
-    "dimensions": {
-      "rigour": 8.8,
-      "architecture": 7.0,
-      "judgment": 8.0,
-      "transmission": 9.2
-    },
-    "repos": 2,
-    "focus": 0.5,
-    "consistency": 1.0,
-    "best": 86,
-    "median": 82
+    "best": 84,
+    "median": 77
   },
   {
     "name": "Tom Christie",
     "score": 80,
-    "grade": "Sealed",
+    "grade": "Sovereign",
     "dimensions": {
-      "rigour": 9.6,
+      "rigour": 9.7,
       "architecture": 7.1,
-      "judgment": 7.4,
+      "judgment": 7.5,
       "transmission": 7.8
     },
     "repos": 2,
-    "focus": 0.507,
+    "focus": 0.514,
     "consistency": 1.0,
-    "best": 80,
-    "median": 79
-  },
-  {
-    "name": "Sindre Sorhus",
-    "score": 80,
-    "grade": "Sealed",
-    "dimensions": {
-      "rigour": 10.0,
-      "architecture": 7.4,
-      "judgment": 8.3,
-      "transmission": 6.3
-    },
-    "repos": 4,
-    "focus": 0.262,
-    "consistency": 0.967,
     "best": 81,
-    "median": 78
+    "median": 80
   },
   {
-    "name": "Simon Willison",
+    "name": "TJ Holowaychuk",
     "score": 79,
-    "grade": "Sealed",
+    "grade": "Sovereign",
     "dimensions": {
-      "rigour": 9.8,
-      "architecture": 5.0,
-      "judgment": 8.7,
-      "transmission": 8.1
-    },
-    "repos": 4,
-    "focus": 0.298,
-    "consistency": 0.981,
-    "best": 82,
-    "median": 77
-  },
-  {
-    "name": "Ned Batchelder",
-    "score": 79,
-    "grade": "Sealed",
-    "dimensions": {
-      "rigour": 10.0,
-      "architecture": 4.5,
-      "judgment": 7.7,
-      "transmission": 9.3
+      "rigour": 9.5,
+      "architecture": 7.9,
+      "judgment": 8.9,
+      "transmission": 5.2
     },
     "repos": 1,
     "focus": 1.0,
-    "consistency": 0.986,
+    "consistency": 0.9,
     "best": 79,
     "median": 79
   },
   {
-    "name": "Rich Harris",
+    "name": "Sindre Sorhus",
     "score": 78,
+    "grade": "Sovereign",
+    "dimensions": {
+      "rigour": 9.3,
+      "architecture": 7.8,
+      "judgment": 7.8,
+      "transmission": 6.4
+    },
+    "repos": 4,
+    "focus": 0.267,
+    "consistency": 0.968,
+    "best": 81,
+    "median": 73
+  },
+  {
+    "name": "Rich Harris",
+    "score": 77,
     "grade": "Sealed",
     "dimensions": {
-      "rigour": 10.0,
-      "architecture": 6.0,
-      "judgment": 6.3,
-      "transmission": 8.8
+      "rigour": 9.3,
+      "architecture": 6.3,
+      "judgment": 7.3,
+      "transmission": 7.8
     },
     "repos": 2,
-    "focus": 0.547,
+    "focus": 0.559,
     "consistency": 1.0,
-    "best": 78,
-    "median": 78
+    "best": 79,
+    "median": 77
   },
   {
-    "name": "TJ Holowaychuk",
-    "score": 78,
+    "name": "Armin Ronacher",
+    "score": 77,
     "grade": "Sealed",
     "dimensions": {
-      "rigour": 10.0,
+      "rigour": 8.5,
       "architecture": 7.9,
-      "judgment": 8.5,
-      "transmission": 4.9
+      "judgment": 7.1,
+      "transmission": 7.3
     },
-    "repos": 1,
-    "focus": 1.0,
-    "consistency": 0.899,
-    "best": 78,
-    "median": 78
+    "repos": 2,
+    "focus": 0.553,
+    "consistency": 0.865,
+    "best": 77,
+    "median": 76
   },
   {
-    "name": "Guillermo Rauch",
-    "score": 75,
+    "name": "Simon Willison",
+    "score": 76,
+    "grade": "Sealed",
+    "dimensions": {
+      "rigour": 9.7,
+      "architecture": 5.3,
+      "judgment": 7.9,
+      "transmission": 7.4
+    },
+    "repos": 4,
+    "focus": 0.303,
+    "consistency": 0.982,
+    "best": 81,
+    "median": 75
+  },
+  {
+    "name": "Kent C. Dodds",
+    "score": 74,
     "grade": "Sealed",
     "dimensions": {
       "rigour": 8.4,
-      "architecture": 8.2,
-      "judgment": 6.2,
+      "architecture": 7.7,
+      "judgment": 6.3,
       "transmission": 7.2
     },
     "repos": 1,
     "focus": 1.0,
-    "consistency": 0.919,
-    "best": 75,
-    "median": 75
-  },
-  {
-    "name": "Armin Ronacher",
-    "score": 74,
-    "grade": "Sealed",
-    "dimensions": {
-      "rigour": 8.3,
-      "architecture": 6.6,
-      "judgment": 7.1,
-      "transmission": 7.7
-    },
-    "repos": 2,
-    "focus": 0.545,
-    "consistency": 0.859,
-    "best": 75,
+    "consistency": 0.384,
+    "best": 74,
     "median": 74
   },
   {
-    "name": "Kent C. Dodds",
+    "name": "Colin McDonnell",
     "score": 73,
     "grade": "Sealed",
     "dimensions": {
-      "rigour": 8.1,
-      "architecture": 7.7,
-      "judgment": 6.4,
-      "transmission": 7.0
+      "rigour": 9.2,
+      "architecture": 7.5,
+      "judgment": 7.4,
+      "transmission": 5.2
     },
     "repos": 1,
     "focus": 1.0,
-    "consistency": 0.39,
+    "consistency": 0.988,
     "best": 73,
     "median": 73
   },
   {
-    "name": "Colin McDonnell",
-    "score": 72,
-    "grade": "Marked",
+    "name": "Guillermo Rauch",
+    "score": 73,
+    "grade": "Sealed",
     "dimensions": {
-      "rigour": 9.1,
-      "architecture": 7.4,
-      "judgment": 7.3,
-      "transmission": 4.9
+      "rigour": 8.6,
+      "architecture": 8.3,
+      "judgment": 6.6,
+      "transmission": 5.8
     },
     "repos": 1,
     "focus": 1.0,
-    "consistency": 0.987,
+    "consistency": 0.911,
+    "best": 73,
+    "median": 73
+  },
+  {
+    "name": "Feross Aboukhadijeh",
+    "score": 72,
+    "grade": "Sealed",
+    "dimensions": {
+      "rigour": 9.3,
+      "architecture": 8.5,
+      "judgment": 4.0,
+      "transmission": 7.2
+    },
+    "repos": 1,
+    "focus": 1.0,
+    "consistency": 0.803,
     "best": 72,
     "median": 72
   },
   {
-    "name": "Luke Edwards",
-    "score": 70,
-    "grade": "Marked",
+    "name": "Ned Batchelder",
+    "score": 71,
+    "grade": "Sealed",
     "dimensions": {
-      "rigour": 8.4,
+      "rigour": 9.8,
+      "architecture": 4.5,
+      "judgment": 7.1,
+      "transmission": 7.1
+    },
+    "repos": 1,
+    "focus": 1.0,
+    "consistency": 0.986,
+    "best": 71,
+    "median": 71
+  },
+  {
+    "name": "Luke Edwards",
+    "score": 71,
+    "grade": "Sealed",
+    "dimensions": {
+      "rigour": 8.5,
       "architecture": 8.2,
-      "judgment": 5.0,
-      "transmission": 6.6
+      "judgment": 4.8,
+      "transmission": 6.8
     },
     "repos": 3,
-    "focus": 0.388,
-    "consistency": 0.626,
+    "focus": 0.386,
+    "consistency": 0.538,
+    "best": 73,
+    "median": 68
+  },
+  {
+    "name": "Mitchell Hashimoto",
+    "score": 70,
+    "grade": "Sealed",
+    "dimensions": {
+      "rigour": 5.4,
+      "architecture": 7.7,
+      "judgment": 9.8,
+      "transmission": 5.2
+    },
+    "repos": 1,
+    "focus": 1.0,
+    "consistency": 0.891,
     "best": 70,
     "median": 70
   },
   {
-    "name": "Mitchell Hashimoto",
-    "score": 68,
-    "grade": "Marked",
+    "name": "Anthony Sottile",
+    "score": 66,
+    "grade": "Sealed",
     "dimensions": {
-      "rigour": 4.7,
-      "architecture": 7.7,
-      "judgment": 10.0,
-      "transmission": 4.9
+      "rigour": 9.3,
+      "architecture": 6.1,
+      "judgment": 7.1,
+      "transmission": 4.2
     },
-    "repos": 1,
-    "focus": 1.0,
-    "consistency": 0.93,
-    "best": 68,
-    "median": 68
+    "repos": 2,
+    "focus": 0.514,
+    "consistency": 0.872,
+    "best": 67,
+    "median": 66
   },
   {
     "name": "Matt Pocock",
-    "score": 68,
-    "grade": "Marked",
+    "score": 64,
+    "grade": "Sealed",
     "dimensions": {
-      "rigour": 8.6,
+      "rigour": 8.3,
       "architecture": 6.5,
-      "judgment": 6.1,
-      "transmission": 6.0
+      "judgment": 5.6,
+      "transmission": 5.3
     },
     "repos": 4,
     "focus": 0.265,
     "consistency": 0.649,
-    "best": 70,
-    "median": 62
-  },
-  {
-    "name": "Anthony Sottile",
-    "score": 67,
-    "grade": "Marked",
-    "dimensions": {
-      "rigour": 9.9,
-      "architecture": 6.1,
-      "judgment": 7.2,
-      "transmission": 3.7
-    },
-    "repos": 2,
-    "focus": 0.514,
-    "consistency": 0.868,
-    "best": 67,
-    "median": 67
-  },
-  {
-    "name": "Fabrice Bellard",
-    "score": 59,
-    "grade": "Formed",
-    "dimensions": {
-      "rigour": 4.9,
-      "architecture": 7.1,
-      "judgment": 7.8,
-      "transmission": 3.8
-    },
-    "repos": 1,
-    "focus": 1.0,
-    "consistency": 0.357,
-    "best": 59,
+    "best": 65,
     "median": 59
   },
   {
-    "name": "Andrej Karpathy",
-    "score": 44,
-    "grade": "Drawn",
+    "name": "Fabrice Bellard",
+    "score": 50,
+    "grade": "Formed",
     "dimensions": {
-      "rigour": 1.5,
+      "rigour": 5.0,
+      "architecture": 5.6,
+      "judgment": 7.6,
+      "transmission": 1.9
+    },
+    "repos": 1,
+    "focus": 1.0,
+    "consistency": 0.382,
+    "best": 50,
+    "median": 50
+  },
+  {
+    "name": "Andrej Karpathy",
+    "score": 46,
+    "grade": "Formed",
+    "dimensions": {
+      "rigour": 1.8,
       "architecture": 4.8,
       "judgment": 4.6,
-      "transmission": 6.9
+      "transmission": 7.1
     },
     "repos": 3,
     "focus": 0.396,
     "consistency": 0.325,
-    "best": 47,
-    "median": 41
+    "best": 48,
+    "median": 43
   }
 ]

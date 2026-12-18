@@ -51,8 +51,7 @@ PEOPLE = [
     ("Kent C. Dodds", None, ["kentcdodds__match-sorter"]),
     ("Guillermo Rauch", None, ["socketio__socket.io"]),
     ("Rich Hickey", None, ["clojure__clojure"]),
-    # Added 2026-12-18, measured against spec 0.8.0 (the spec REFERENCE uses),
-    # not the current scanner, so his number is comparable with everyone above.
+    # Added 2026-12-18.
     ("Matt Pocock", None,
      ["mattpocock__ts-reset", "mattpocock__evalite", "mattpocock__sandcastle",
       "mattpocock__ts-error-translator"]),
