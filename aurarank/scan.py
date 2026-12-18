@@ -40,7 +40,7 @@ from pathlib import Path
 
 from . import langs
 
-SPEC_VERSION = "0.10.1"
+SPEC_VERSION = "0.10.2"
 
 
 def stable_hash(text: str) -> str:
@@ -62,12 +62,30 @@ SKIP_DIRS = {
 
 SOURCE_EXT = {
     ".py": "python", ".js": "javascript", ".jsx": "javascript", ".ts": "typescript",
+    # .mjs/.cjs were missing, so whole node:test suites (tests/*.mjs) were never
+    # seen -- haslett-website's 21 test files counted as zero (2026-12-18).
+    ".mjs": "javascript", ".cjs": "javascript", ".mts": "typescript", ".cts": "typescript",
     ".tsx": "typescript", ".go": "go", ".rs": "rust", ".rb": "ruby", ".java": "java",
     ".kt": "kotlin", ".swift": "swift", ".c": "c", ".h": "c", ".cpp": "cpp",
     ".cs": "csharp", ".php": "php", ".sh": "shell", ".sql": "sql",
 }
 
-TEST_HINT = re.compile(r"(^|[/_.-])(tests?|spec|__tests__)([/_.-]|$)", re.I)
+# A test is a file in a test DIRECTORY (a path component that IS tests/test/
+# spec/__tests__), or a file whose own NAME carries the marker (test_x.py,
+# x_test.go, x.test.ts, x.spec.ts). The old pattern matched "test" anywhere in
+# the path, so a Next.js route named blower-door-test/page.tsx was a test file.
+_TEST_DIR = {"test", "tests", "spec", "specs", "__tests__"}
+_TEST_NAME = re.compile(r"(^|[_.-])(tests?|spec)([_.-]|$)", re.I)
+
+
+def is_test_path(rel: str, lang: str) -> bool:
+    """Shell is never a test: run-tests.sh is the runner, not a suite."""
+    if lang == "shell":
+        return False
+    parts = rel.replace("\\", "/").split("/")
+    if any(d.lower() in _TEST_DIR for d in parts[:-1]):
+        return True
+    return bool(_TEST_NAME.search(parts[-1].rsplit(".", 1)[0]))
 
 CI_MARKERS = [".github/workflows", ".gitlab-ci.yml", ".circleci", "Jenkinsfile",
               ".travis.yml", "azure-pipelines.yml", ".buildkite"]
@@ -381,7 +399,7 @@ def tree_signals(repo: Path) -> tuple[dict, list[Path], list[Path]]:
         if not lang:
             continue
         langs[lang] += 1
-        if TEST_HINT.search(rel):
+        if is_test_path(rel, lang):
             n_test += 1
             tests.append(p)
         else:

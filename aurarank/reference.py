@@ -59,7 +59,7 @@ class Ref(NamedTuple):
         return round((self.architecture + self.judgment) / 2, 2)
 
 MEASURED_AT = "2026-12-18"
-SPEC = "0.10.1"
+SPEC = "0.10.2"
 
 # Re-measured 2026-12-18: every repository fetched to its current default branch,
 # then scored by the SAME scanner users are scored by. Until then the set was
@@ -69,25 +69,25 @@ SPEC = "0.10.1"
 
 REFERENCE: list[Ref] = [
     Ref('Will McGugan', 84, 9.0, 7.1, 8.1, 9.3, 2),
-    Ref('Hynek Schlawack', 83, 9.8, 5.8, 9.2, 8.5, 2),
+    Ref('Hynek Schlawack', 83, 9.7, 5.8, 9.2, 8.4, 2),
     Ref('Matteo Collina', 83, 9.6, 8.2, 8.0, 7.3, 1),
     Ref('David Lord', 82, 9.7, 7.3, 8.1, 7.8, 4),
     Ref('Sebastian Ramirez', 81, 9.6, 8.1, 7.6, 7.3, 4),
     Ref('Tom Christie', 80, 9.7, 7.1, 7.5, 7.8, 2),
-    Ref('Sindre Sorhus', 79, 9.7, 7.8, 7.8, 6.4, 4),
+    Ref('Sindre Sorhus', 79, 9.7, 7.8, 7.8, 6.3, 4),
     Ref('TJ Holowaychuk', 79, 9.7, 7.9, 8.9, 5.2, 1),
-    Ref('Armin Ronacher', 77, 8.5, 7.9, 7.1, 7.3, 2),
+    Ref('Armin Ronacher', 77, 8.6, 7.9, 7.1, 7.2, 2),
     Ref('Simon Willison', 76, 9.7, 5.3, 7.9, 7.4, 4),
     Ref('Rich Harris', 76, 9.5, 6.3, 7.0, 7.8, 2),
     Ref('Kent C. Dodds', 74, 8.4, 7.7, 6.3, 7.2, 1),
-    Ref('Guillermo Rauch', 74, 8.7, 8.3, 6.6, 5.8, 1),
     Ref('Colin McDonnell', 73, 9.2, 7.5, 7.4, 5.2, 1),
     Ref('Feross Aboukhadijeh', 73, 9.4, 8.5, 4.0, 7.2, 1),
-    Ref('Luke Edwards', 72, 8.8, 8.2, 4.8, 6.8, 3),
+    Ref('Guillermo Rauch', 73, 8.7, 8.3, 6.6, 5.7, 1),
     Ref('Ned Batchelder', 71, 9.8, 4.5, 7.0, 7.1, 1),
+    Ref('Luke Edwards', 71, 8.7, 8.2, 4.8, 6.7, 3),
     Ref('Mitchell Hashimoto', 70, 5.4, 7.7, 9.8, 5.2, 1),
     Ref('Anthony Sottile', 66, 9.3, 6.1, 7.1, 4.2, 2),
-    Ref('Matt Pocock', 65, 8.4, 6.5, 5.6, 5.3, 4),
+    Ref('Matt Pocock', 64, 8.4, 6.7, 5.6, 5.3, 4),
     Ref('Fabrice Bellard', 50, 5.0, 5.6, 7.6, 1.9, 1),
     Ref('Andrej Karpathy', 46, 1.8, 4.8, 4.6, 7.1, 3),
 ]

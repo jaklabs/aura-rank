@@ -20,15 +20,15 @@
     "score": 83,
     "grade": "Sovereign",
     "dimensions": {
-      "rigour": 9.8,
+      "rigour": 9.7,
       "architecture": 5.8,
       "judgment": 9.2,
-      "transmission": 8.5
+      "transmission": 8.4
     },
     "repos": 2,
-    "focus": 0.501,
+    "focus": 0.5,
     "consistency": 0.981,
-    "best": 87,
+    "best": 86,
     "median": 83
   },
   {
@@ -103,7 +103,7 @@
       "rigour": 9.7,
       "architecture": 7.8,
       "judgment": 7.8,
-      "transmission": 6.4
+      "transmission": 6.3
     },
     "repos": 4,
     "focus": 0.267,
@@ -132,10 +132,10 @@
     "score": 77,
     "grade": "Sealed",
     "dimensions": {
-      "rigour": 8.5,
+      "rigour": 8.6,
       "architecture": 7.9,
       "judgment": 7.1,
-      "transmission": 7.3
+      "transmission": 7.2
     },
     "repos": 2,
     "focus": 0.553,
@@ -154,7 +154,7 @@
       "transmission": 7.4
     },
     "repos": 4,
-    "focus": 0.303,
+    "focus": 0.3,
     "consistency": 0.982,
     "best": 81,
     "median": 75
@@ -192,22 +192,6 @@
     "median": 74
   },
   {
-    "name": "Guillermo Rauch",
-    "score": 74,
-    "grade": "Sealed",
-    "dimensions": {
-      "rigour": 8.7,
-      "architecture": 8.3,
-      "judgment": 6.6,
-      "transmission": 5.8
-    },
-    "repos": 1,
-    "focus": 1.0,
-    "consistency": 0.911,
-    "best": 74,
-    "median": 74
-  },
-  {
     "name": "Colin McDonnell",
     "score": 73,
     "grade": "Sealed",
@@ -240,20 +224,20 @@
     "median": 73
   },
   {
-    "name": "Luke Edwards",
-    "score": 72,
+    "name": "Guillermo Rauch",
+    "score": 73,
     "grade": "Sealed",
     "dimensions": {
-      "rigour": 8.8,
-      "architecture": 8.2,
-      "judgment": 4.8,
-      "transmission": 6.8
+      "rigour": 8.7,
+      "architecture": 8.3,
+      "judgment": 6.6,
+      "transmission": 5.7
     },
-    "repos": 3,
-    "focus": 0.386,
-    "consistency": 0.538,
+    "repos": 1,
+    "focus": 1.0,
+    "consistency": 0.911,
     "best": 73,
-    "median": 70
+    "median": 73
   },
   {
     "name": "Ned Batchelder",
@@ -270,6 +254,22 @@
     "consistency": 0.986,
     "best": 71,
     "median": 71
+  },
+  {
+    "name": "Luke Edwards",
+    "score": 71,
+    "grade": "Sealed",
+    "dimensions": {
+      "rigour": 8.7,
+      "architecture": 8.2,
+      "judgment": 4.8,
+      "transmission": 6.7
+    },
+    "repos": 3,
+    "focus": 0.38,
+    "consistency": 0.538,
+    "best": 73,
+    "median": 69
   },
   {
     "name": "Mitchell Hashimoto",
@@ -305,16 +305,16 @@
   },
   {
     "name": "Matt Pocock",
-    "score": 65,
+    "score": 64,
     "grade": "Sealed",
     "dimensions": {
       "rigour": 8.4,
-      "architecture": 6.5,
+      "architecture": 6.7,
       "judgment": 5.6,
       "transmission": 5.3
     },
     "repos": 4,
-    "focus": 0.265,
+    "focus": 0.266,
     "consistency": 0.649,
     "best": 66,
     "median": 59

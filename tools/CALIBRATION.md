@@ -294,3 +294,19 @@ Two judgment moves (Rich Harris 7.3 -> 7.0, Ned Batchelder 7.1 -> 7.0) are NOT t
 `revisit_ratio` reads a git window counted back from now, so a re-run hours later shifts it.
 Known, unfixed limitation: a suite built on a home-made `check(name, cond)` helper (verdikt)
 has no test functions or assert calls to see, and reads as near-zero depth.
+
+
+## Spec 0.10.2, 2026-12-18: .mjs/.cjs were invisible; route names counted as tests
+
+Reported by the new-build session. `SOURCE_EXT` had no `.mjs`/`.cjs`, so node:test suites
+written as tests/*.mjs were never seen (haslett-website: 1 test file counted, 22 real).
+And `TEST_HINT` matched `test` anywhere in a path, so `blower-door-test/page.tsx` was a
+test and `scripts/run-tests.sh` a test file. A test is now a file in a test directory, or
+one whose own name carries the marker; shell is never a test. Reference set re-measured;
+movers:
+
+| Person | 0.10.1 | 0.10.2 |
+|---|---|---|
+| Guillermo Rauch | 74 | 73 |
+| Luke Edwards | 72 | 71 |
+| Matt Pocock | 65 | 64 |

@@ -162,6 +162,21 @@ def test_packages_are_not_counted_as_the_repos_modules():
     mods = langs.analyze_tests_js(NODE_TEST)["modules"]
     assert not any("node:" in m or m in ("node:test", "node:assert") for m in mods), mods
 
+
+def test_test_path_classification():
+    """Regressions reported by the new-build session, 2026-12-18."""
+    from aurarank.scan import is_test_path, SOURCE_EXT
+    assert SOURCE_EXT[".mjs"] == "javascript" and SOURCE_EXT[".cjs"] == "javascript"
+    yes = ["tests/acceptQuote.mjs", "src/a.test.ts", "pkg/x_test.go", "test_quarry.py",
+           "src/__tests__/b.tsx", "lib/c.spec.js", "spec/d.rb"]
+    no = ["src/app/services/blower-door-test/page.tsx", "src/latest.ts", "src/contest.py",
+          "src/attestation.py", "src/testimonials/page.tsx"]
+    for p in yes:
+        assert is_test_path(p, "javascript"), p
+    for p in no:
+        assert not is_test_path(p, "typescript"), p
+    assert not is_test_path("scripts/run-tests.sh", "shell")
+
 if __name__ == "__main__":
     fails = 0
     for name, fn in sorted(globals().items()):
