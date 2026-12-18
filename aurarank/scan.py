@@ -40,7 +40,7 @@ from pathlib import Path
 
 from . import langs
 
-SPEC_VERSION = "0.10.2"
+SPEC_VERSION = "0.10.3"
 
 
 def stable_hash(text: str) -> str:

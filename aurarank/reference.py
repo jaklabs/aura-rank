@@ -59,7 +59,7 @@ class Ref(NamedTuple):
         return round((self.architecture + self.judgment) / 2, 2)
 
 MEASURED_AT = "2026-12-18"
-SPEC = "0.10.2"
+SPEC = "0.10.3"
 
 # Re-measured 2026-12-18: every repository fetched to its current default branch,
 # then scored by the SAME scanner users are scored by. Until then the set was
@@ -75,7 +75,7 @@ REFERENCE: list[Ref] = [
     Ref('Sebastian Ramirez', 81, 9.6, 8.1, 7.6, 7.3, 4),
     Ref('Tom Christie', 80, 9.7, 7.1, 7.5, 7.8, 2),
     Ref('Sindre Sorhus', 79, 9.7, 7.8, 7.8, 6.3, 4),
-    Ref('TJ Holowaychuk', 79, 9.7, 7.9, 8.9, 5.2, 1),
+    Ref('TJ Holowaychuk', 79, 9.5, 7.9, 8.9, 5.2, 1),
     Ref('Armin Ronacher', 77, 8.6, 7.9, 7.1, 7.2, 2),
     Ref('Simon Willison', 76, 9.7, 5.3, 7.9, 7.4, 4),
     Ref('Rich Harris', 76, 9.5, 6.3, 7.0, 7.8, 2),

@@ -310,3 +310,21 @@ movers:
 | Guillermo Rauch | 74 | 73 |
 | Luke Edwards | 72 | 71 |
 | Matt Pocock | 65 | 64 |
+
+
+## Spec 0.10.3, 2026-12-18: RegExp `.test(` counted as test declarations
+
+Reported by the verdikt session. `\b(?:it|test)\s*\(` matched after a dot, so
+`/re/.test(x)` counted as a test: verdikt's 160 "test functions" were all RegExp calls, and
+`s.expect.filter(` (a field) counted as an assertion. Depth got a number (0.391) computed
+from noise instead of None. Both patterns now refuse a preceding `.`; node:test subtests
+`t.test(` still count. verdikt: depth 0.391 -> None, rigour 4.9 -> 5.0.
+
+Known limitation, not fixed: the scanner cannot tell which test files a run executes, so a
+file only reachable by an opt-in script (verdikt's auth.live.test.mts) counts toward breadth.
+
+Reference movers:
+
+| Person | 0.10.2 | 0.10.3 |
+|---|---|---|
+(none)

@@ -319,8 +319,9 @@ _EDGE = re.compile(
 # The bare form missed every one: jaklabs-website's machine-auth.test.ts held 18
 # real assertions and scored ZERO, and every TypeScript repo in the fleet sat on
 # the same 0.35 depth floor. A missing measurement read as "tests assert nothing".
-_JS_ASSERT = re.compile(r"\b(?:expect|assert|should)(?:\.\w+)*\s*\("
-                        r"|\bt\.(?:is|deepEqual|throws|truthy)\s*\(")
+# Not after a `.`: `s.expect.filter(...)` is a field named expect, not a call.
+_JS_ASSERT = re.compile(r"(?<![.\w$])(?:expect|assert|should)(?:\.\w+)*\s*\("
+                        r"|(?<![.\w$])t\.(?:is|deepEqual|throws|truthy)\s*\(")
 # Only RELATIVE imports are the repo's own modules. A package name (node:test,
 # react) is not part of "how much of the package the suite touches".
 _JS_LOCAL_IMPORT = re.compile(
@@ -377,7 +378,11 @@ def analyze_tests_python(src: str) -> dict:
 
 def analyze_tests_js(src: str) -> dict:
     code = _blank_noncode(src)
-    fns = len(re.findall(r"\b(?:it|test)\s*\(", code))
+    # A test declaration is a BARE it(/test( -- or node:test's subtest t.test(.
+    # `\b` alone let `/re/.test(x)` and `VERBS.test(src)` through: verdikt's
+    # regex-heavy guards read as 160 "tests" that were all RegExp calls, and a
+    # depth score got computed from noise instead of being None (2026-12-18).
+    fns = len(re.findall(r"(?<![.\w$])(?:it|test)\s*\(|(?<![.\w$])t\.test\s*\(", code))
     asserts = len(_JS_ASSERT.findall(code))
     edges = len(_EDGE.findall(src))
     # Module paths live in string literals, which _blank_noncode erased -- that is

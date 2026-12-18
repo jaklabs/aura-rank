@@ -177,6 +177,32 @@ def test_test_path_classification():
         assert not is_test_path(p, "typescript"), p
     assert not is_test_path("scripts/run-tests.sh", "shell")
 
+
+REGEX_GUARD = """
+const TRADE_VERBS = /buy|sell/;
+let failures = 0;
+function check(name, cond) { if (!cond) failures++; }
+check('no trade verbs', !TRADE_VERBS.test(src));
+check('no sim copy', !/back to sim/i.test(x));
+const ts = files.filter(f => /\\.tsx?$/.test(f));
+const want = s.expect.filter(Boolean);
+"""
+
+
+def test_regexp_test_calls_are_not_test_declarations():
+    """Regression reported by the verdikt session, 2026-12-18: `.test(` and
+    `.expect.` after a dot were counted, so a check()-style suite got a depth
+    score computed from RegExp calls instead of None."""
+    a = langs.analyze_tests_js(REGEX_GUARD)
+    assert a["test_fns"] == 0, a
+    assert a["assertions"] == 0, a
+    assert langs.test_quality(a, source_modules=10) is None
+
+
+def test_node_subtests_still_count():
+    a = langs.analyze_tests_js("test('outer', async (t) => { await t.test('inner', () => { assert.ok(1); }); });")
+    assert a["test_fns"] == 2, a
+
 if __name__ == "__main__":
     fails = 0
     for name, fn in sorted(globals().items()):
