@@ -364,3 +364,12 @@ carry several hand-verified addresses, because a single email split their histor
 | Elie Steinbock | new | 72 |
 | Jason Miller | new | 64 |
 | George Wang | new | 63 |
+
+## Open, 2026-12-19: edge_case_ratio rewards vocabulary
+
+Reported by the verdikt session. `edge_case_ratio` counts tests whose NAME or body uses
+failure words, so a suite named for mechanisms reads low regardless of what it exercises
+(trading-bot: 0.18). Same family as the open assertions-per-test question: both reward how a
+test is written more than what it catches. Evidence from 19 Dec: 214 mutation-proven checks
+across verdikt, trading-hub and trading-bot moved rigour +0.2 in total, and trading-hub's
+depth FELL while its coverage rose. Not changed tonight; a rubric decision for JD.
