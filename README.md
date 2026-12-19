@@ -178,13 +178,20 @@ If it works at all, people will game it. Design consequences:
 
 ## Quick start
 
-No install. No dependencies. Clone it and run it:
+Install from PyPI (zero dependencies, Python 3.10+):
+
+```bash
+pip install aura-rank
+aurarank scan ~/code/your-project            # grade one repository
+aurarank scan ~/code/your-project --print    # audit the exact payload
+aurarank scan ~/code/your-project --json me.json
+```
+
+Or run it from a clone, with no install at all:
 
 ```bash
 git clone https://github.com/jaklabs/aura-rank && cd aura-rank
 python3 -m aurarank.scan ~/code/your-project          # stdlib only
-python3 -m aurarank.scan ~/code/your-project --print  # audit the exact payload
-python3 -m aurarank.scan ~/code/your-project --json me.json
 ```
 
 Requires Python 3.10+ and `git`. Nothing else. There are no dependencies, deliberately —
@@ -193,13 +200,8 @@ a tool that asks you to trust it should not ask you to install forty packages fi
 Scanning several repositories at once:
 
 ```bash
-python3 -m aurarank.portfolio ~/code/*/ --me you@example.com
+aurarank portfolio ~/code/*/ --me you@example.com
 ```
-
-⚠️ **`pip install aura-rank` does not work yet.** The package is not on PyPI —
-`pip` resolves nothing and the project page you may find there is a placeholder, not a
-release. This section used to lead with that command, which meant the first line anyone
-copied was the one that failed. It will be added here when it is real.
 
 ## Status
 
