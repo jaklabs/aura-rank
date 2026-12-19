@@ -164,10 +164,10 @@ def test_packages_are_not_counted_as_the_repos_modules():
 
 
 def test_test_path_classification():
-    """Regressions reported by the new-build session, 2026-12-18."""
+    """Regression found 2026-12-18:"""
     from aurarank.scan import is_test_path, SOURCE_EXT
     assert SOURCE_EXT[".mjs"] == "javascript" and SOURCE_EXT[".cjs"] == "javascript"
-    yes = ["tests/acceptQuote.mjs", "src/a.test.ts", "pkg/x_test.go", "test_quarry.py",
+    yes = ["tests/acceptQuote.mjs", "src/a.test.ts", "pkg/x_test.go", "test_core.py",
            "src/__tests__/b.tsx", "lib/c.spec.js", "spec/d.rb"]
     no = ["src/app/services/blower-door-test/page.tsx", "src/latest.ts", "src/contest.py",
           "src/attestation.py", "src/testimonials/page.tsx"]
@@ -190,7 +190,7 @@ const want = s.expect.filter(Boolean);
 
 
 def test_regexp_test_calls_are_not_test_declarations():
-    """Regression reported by the verdikt session, 2026-12-18: `.test(` and
+    """Regression found 2026-12-18: `.test(` and
     `.expect.` after a dot were counted, so a check()-style suite got a depth
     score computed from RegExp calls instead of None."""
     a = langs.analyze_tests_js(REGEX_GUARD)
@@ -205,7 +205,7 @@ def test_node_subtests_still_count():
 
 
 def test_app_router_entry_files_are_not_reachable_modules():
-    """Regression reported by the morrell session, 2026-12-18."""
+    """Regression found 2026-12-18:"""
     from aurarank.scan import is_app_entry
     for p in ["src/app/page.tsx", "src/app/donate/layout.tsx", "app/blog/[slug]/page.tsx",
               "src/app/not-found.tsx", "src/app/sitemap.ts"]:
@@ -223,7 +223,7 @@ def test_test_runners_are_not_test_files():
 
 
 def test_scan_reads_tracked_files_not_build_output():
-    """Regression reported by the jaklabs-crm session, 2026-12-18: gitignored
+    """Regression found 2026-12-18: gitignored
     build output (cdk.out) counted as source, so a scan depended on the machine."""
     import subprocess, tempfile, pathlib
     from aurarank.scan import walk_sources
@@ -239,7 +239,7 @@ def test_scan_reads_tracked_files_not_build_output():
         assert got == [".gitignore", "src/a.ts"], got
 
 
-# --- spec 0.11.0 (JD, 2026-12-19) --------------------------------------------
+# --- spec 0.11.0 (2026-12-19) --------------------------------------------
 
 FOCUSED = "\n".join(f"def test_{i}():\n    assert f({i}) == {i}" for i in range(6))
 FAT = "\n".join(f"def test_{i}():\n    assert f({i})\n    assert g({i})\n    assert h({i})"
@@ -247,7 +247,7 @@ FAT = "\n".join(f"def test_{i}():\n    assert f({i})\n    assert g({i})\n    ass
 
 
 def test_one_assertion_per_test_is_not_penalised():
-    """Small focused tests used to score lower than a few fat ones: morrell added
+    """Small focused tests used to score lower than a few fat ones: one repo added
     18 focused tests and its quality fell. Both suites below assert in every test."""
     a = langs.test_quality(langs.analyze_tests_python(FOCUSED), source_modules=10)
     b = langs.test_quality(langs.analyze_tests_python(FAT), source_modules=10)
@@ -292,10 +292,10 @@ def test_a_hollow_js_test_does_not_assert():
     assert a["asserting_fns"] == 1, a
 
 
-# --- spec 0.12.0 (JD, 2026-12-19): finished repos do not lose points -------------
+# --- spec 0.12.0 (2026-12-19): finished repos do not lose points -------------
 
 def test_returning_to_a_finished_repo_does_not_lower_cadence():
-    """morrell-ministries-website: steady work, seven quiet weeks, then one test-only
+    """a finished site: steady work, seven quiet weeks, then one test-only
     commit. The return must not count the quiet stretch against the repo."""
     from aurarank.scan import cadence
     steady = {f"2026-{m:02d}" for m in range(1, 7)}            # Jan..Jun, every month

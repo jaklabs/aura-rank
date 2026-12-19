@@ -309,10 +309,10 @@ def analyze_js(src: str, typed_lang: bool) -> dict:
 # ---------------------------------------------------------------------------
 
 # Edge coverage is judged from what a test DOES, not what it is called (spec
-# 0.11.0, JD's call 2026-12-19). The old word list matched names, comments and
+# 0.11.0, the maintainer's call 2026-12-19). The old word list matched names, comments and
 # strings -- in JS it counted failure words ANYWHERE in the file -- so a suite
 # named for mechanisms read low however hard it pushed on failure paths
-# (trading-bot 0.18). A test now counts as an edge case when its CODE: expects a
+# (a wound-down repo 0.18). A test now counts as an edge case when its CODE: expects a
 # throw/rejection, passes or expects a null value, uses an empty collection or
 # string, a negative number, or an HTTP 4xx/5xx status.
 _EDGE_JS_CODE = re.compile(
@@ -359,7 +359,7 @@ def _py_edge(fn) -> bool:
 
 # `assert(?:\.\w+)*` -- not just `assert(` -- because Node's built-in runner is
 # written `assert.equal(...)`, `assert.ok(...)`, `assert.strict.deepEqual(...)`.
-# The bare form missed every one: jaklabs-website's machine-auth.test.ts held 18
+# The bare form missed every one: one site's machine-auth.test.ts held 18
 # real assertions and scored ZERO, and every TypeScript repo in the fleet sat on
 # the same 0.35 depth floor. A missing measurement read as "tests assert nothing".
 # Not after a `.`: `s.expect.filter(...)` is a field named expect, not a call.
@@ -424,7 +424,7 @@ def analyze_tests_python(src: str) -> dict:
 def analyze_tests_js(src: str) -> dict:
     code = _blank_noncode(src)
     # A test declaration is a BARE it(/test( -- or node:test's subtest t.test(.
-    # `\b` alone let `/re/.test(x)` and `VERBS.test(src)` through: verdikt's
+    # `\b` alone let `/re/.test(x)` and `VERBS.test(src)` through: one repo's
     # regex-heavy guards read as 160 "tests" that were all RegExp calls, and a
     # depth score got computed from noise instead of being None (2026-12-18).
     starts = [m.start() for m in re.finditer(
@@ -463,9 +463,9 @@ def test_quality(acc: dict, source_modules: int) -> dict | None:
     if not fns:
         return None
     per_test = acc["assertions"] / fns
-    # Spec 0.11.0 (JD, 2026-12-19): the SHARE of tests that assert anything, not
+    # Spec 0.11.0 (2026-12-19): the SHARE of tests that assert anything, not
     # assertions per test banded to 3. The old form paid for fewer, fatter tests:
-    # morrell added 18 focused tests and its quality FELL. A hollow test still
+    # one repo added 18 focused tests and its quality FELL. A hollow test still
     # scores zero here; a one-assertion test is no longer worth a third of one.
     asserting = acc.get("asserting_fns", 0) / fns
     edge = acc["edge_fns"] / fns

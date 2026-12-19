@@ -67,7 +67,7 @@ PEOPLE = [
     # own handle (e.g. 3090527+elie222@). A tuple is the only way to count a
     # person whose commits are split across addresses without guessing.
     #
-    # George Wang: author of the agent-practice skill JD's audit doc draws on.
+    # George Wang: author of the agent-practice skill the maintainer cites.
     # Agent-era like Lauren Tan, but unlike her the commits are on his OWN repos
     # under his own address, so identity still points at him -- some carry the
     # author name "georgewangyu (AI Assistant)", counted as agent-directed.
@@ -75,7 +75,7 @@ PEOPLE = [
      ["georgewangyu__GeorgeCodingAgent", "georgewangyu__georgeskills",
       "georgewangyu__liferepo", "georgewangyu__GeorgeVideoAgent"]),
     # Solo product builders: people who build AND run a real product mostly
-    # alone, in the open -- the closest comparison to JD's own portfolio, which
+    # alone, in the open -- the closest comparison to the maintainer's own portfolio, which
     # the library-author set above does not offer.
     ("Peteris Caune", ("cuu508@gmail.com",), ["healthchecks__healthchecks"]),   # 94% of commits
     ("Mike Cao", ("mike@mikecao.com", "moocao@gmail.com"), ["umami-software__umami"]),

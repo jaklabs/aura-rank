@@ -64,7 +64,7 @@ SKIP_DIRS = {
 SOURCE_EXT = {
     ".py": "python", ".js": "javascript", ".jsx": "javascript", ".ts": "typescript",
     # .mjs/.cjs were missing, so whole node:test suites (tests/*.mjs) were never
-    # seen -- haslett-website's 21 test files counted as zero (2026-12-18).
+    # seen -- one site's 21 test files counted as zero (2026-12-18).
     ".mjs": "javascript", ".cjs": "javascript", ".mts": "typescript", ".cts": "typescript",
     ".tsx": "typescript", ".go": "go", ".rs": "rust", ".rb": "ruby", ".java": "java",
     ".kt": "kotlin", ".swift": "swift", ".c": "c", ".h": "c", ".cpp": "cpp",
@@ -80,7 +80,7 @@ _TEST_NAME = re.compile(r"(^|[_.-])(tests?|spec)([_.-]|$)", re.I)
 
 
 # A RUNNER is not a suite: scripts/run-tests.mjs matched the "tests" marker and
-# counted as a test file in jaklabs-website (reported 2026-12-18).
+# counted as a test file in a TypeScript site (reported 2026-12-18).
 _RUNNER = re.compile(r"^(?:run[-_]?tests?|tests?[-_]?runner|run[-_]?checks?)$", re.I)
 
 
@@ -132,11 +132,11 @@ def _git(repo: Path, *args: str, timeout: int = 60) -> str | None:
 
 # A run of this many EMPTY calendar months or more is dormancy -- the project was
 # finished or paused -- and is left out of cadence's denominator (spec 0.12.0,
-# JD's call 2026-12-19). Shorter gaps inside active work still count against it.
+# the maintainer's call 2026-12-19). Shorter gaps inside active work still count against it.
 #
 # Why: cadence was active months / months from first to last commit, so a
 # finished repo lost points the moment anyone RETURNED to it -- the new commit
-# stretched the span across the quiet weeks. morrell-ministries-website dropped a
+# stretched the span across the quiet weeks. a finished site dropped a
 # grade (54 -> 53) for a test-only commit after seven quiet weeks. That punished
 # exactly the maintenance the tool says it rewards. revisit_ratio (45% of
 # judgment) still separates dump-and-run work from maintained work.
@@ -416,7 +416,7 @@ def walk_sources(repo: Path):
     contain a clone scores on the clone's tests and typing, not its own.
     """
     # A git repo is measured by what it TRACKS, not by what is on disk. Walking the
-    # filesystem made a local scan depend on the machine: jaklabs-website read 134
+    # filesystem made a local scan depend on the machine: a TypeScript site read 134
     # source files with infrastructure/cdk.out/ (gitignored CDK synth output) built
     # and 109 from a clean checkout of the same commit (2026-12-18). Nested repos
     # are not listed by ls-files, so a vendored clone stays excluded either way.
@@ -540,7 +540,7 @@ def tree_signals(repo: Path) -> tuple[dict, list[Path], list[Path]]:
 
 # Files a framework loads by NAME from a Next.js app/ directory. Nothing imports
 # them, so no test can "reach" them, and counting them in reach's denominator
-# capped every App Router repo: morrell-ministries-website's suite imports all six
+# capped every App Router repo: one site's suite imports all six
 # of its src/lib modules and still read 0.113, because 23 of its 53 source files
 # were page/layout. Excluded from the reach denominator ONLY -- breadth (test files
 # per source file) still counts them. route.ts stays: handlers are importable.

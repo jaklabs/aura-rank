@@ -277,7 +277,7 @@ Rich Harris +3. Largest spec-driven: Bellard, Ned Batchelder, Rich Harris and Ma
 
 `assert.equal(...)`-style assertions were not counted (only `assert(`/`expect(`), and
 module reach read empty for every relative import. Fleet effect: test depth on Node-style
-suites rose sharply, e.g. morrell-crm 0.35 -> 0.86, ballast-payments 0.35 -> 1.0.
+suites rose sharply, e.g. one CRM 0.35 -> 0.86, a payments service 0.35 -> 1.0.
 Reference set re-measured on the same corpus the same day; movers:
 
 | Person | 0.10.0 | 0.10.1 |
@@ -292,14 +292,14 @@ Reference set re-measured on the same corpus the same day; movers:
 
 Two judgment moves (Rich Harris 7.3 -> 7.0, Ned Batchelder 7.1 -> 7.0) are NOT this fix:
 `revisit_ratio` reads a git window counted back from now, so a re-run hours later shifts it.
-Known, unfixed limitation: a suite built on a home-made `check(name, cond)` helper (verdikt)
+Known, unfixed limitation: a suite built on a home-made `check(name, cond)` helper (one repo)
 has no test functions or assert calls to see, and reads as near-zero depth.
 
 
 ## Spec 0.10.2, 2026-12-18: .mjs/.cjs were invisible; route names counted as tests
 
-Reported by the new-build session. `SOURCE_EXT` had no `.mjs`/`.cjs`, so node:test suites
-written as tests/*.mjs were never seen (haslett-website: 1 test file counted, 22 real).
+Found in a real fleet: `SOURCE_EXT` had no `.mjs`/`.cjs`, so node:test suites
+written as tests/*.mjs were never seen (a Next.js site: 1 test file counted, 22 real).
 And `TEST_HINT` matched `test` anywhere in a path, so `blower-door-test/page.tsx` was a
 test and `scripts/run-tests.sh` a test file. A test is now a file in a test directory, or
 one whose own name carries the marker; shell is never a test. Reference set re-measured;
@@ -314,14 +314,14 @@ movers:
 
 ## Spec 0.10.3, 2026-12-18: RegExp `.test(` counted as test declarations
 
-Reported by the verdikt session. `\b(?:it|test)\s*\(` matched after a dot, so
-`/re/.test(x)` counted as a test: verdikt's 160 "test functions" were all RegExp calls, and
+Found in a real fleet: `\b(?:it|test)\s*\(` matched after a dot, so
+`/re/.test(x)` counted as a test: one repo's 160 "test functions" were all RegExp calls, and
 `s.expect.filter(` (a field) counted as an assertion. Depth got a number (0.391) computed
 from noise instead of None. Both patterns now refuse a preceding `.`; node:test subtests
-`t.test(` still count. verdikt: depth 0.391 -> None, rigour 4.9 -> 5.0.
+`t.test(` still count. one repo: depth 0.391 -> None, rigour 4.9 -> 5.0.
 
 Known limitation, not fixed: the scanner cannot tell which test files a run executes, so a
-file only reachable by an opt-in script (verdikt's auth.live.test.mts) counts toward breadth.
+file only reachable by an opt-in script (one repo's auth.live.test.mts) counts toward breadth.
 
 Reference movers:
 
@@ -332,14 +332,14 @@ Reference movers:
 
 ## Spec 0.10.4, 2026-12-18: App Router entry files left the reach denominator
 
-Reported by the morrell session. Module reach divided by ALL source files, including Next.js
+Found in a real fleet: module reach divided by ALL source files, including Next.js
 `app/**/page|layout|loading|error|not-found|...` files that the framework loads by name and
-nothing imports. morrell-ministries-website's tests import all six src/lib modules and read
-0.113 (23 of 53 files were page/layout; haslett-website 82 of 143). They are now excluded from
-the reach denominator only; breadth still counts them; route.ts stays. morrell reach
+nothing imports. one site's tests import all six src/lib modules and read
+0.113 (23 of 53 files were page/layout; a Next.js site 82 of 143). They are now excluded from
+the reach denominator only; breadth still counts them; route.ts stays. one repo reach
 0.113 -> 0.2.
 
-OPEN, not changed: assertions-per-test (weight 0.45) rewards fewer, fatter tests. morrell
+OPEN, not changed: assertions-per-test (weight 0.45) rewards fewer, fatter tests. one repo
 added 18 focused tests and quality fell 0.684 -> 0.674. A rubric question, not a bug.
 
 Reference movers:
@@ -367,19 +367,19 @@ carry several hand-verified addresses, because a single email split their histor
 
 ## Open, 2026-12-19: edge_case_ratio rewards vocabulary
 
-Reported by the verdikt session. `edge_case_ratio` counts tests whose NAME or body uses
+Found in a real fleet: `edge_case_ratio` counts tests whose NAME or body uses
 failure words, so a suite named for mechanisms reads low regardless of what it exercises
-(trading-bot: 0.18). Same family as the open assertions-per-test question: both reward how a
+(a wound-down repo: 0.18). Same family as the open assertions-per-test question: both reward how a
 test is written more than what it catches. Evidence from 19 Dec: 214 mutation-proven checks
-across verdikt, trading-hub and trading-bot moved rigour +0.2 in total, and trading-hub's
-depth FELL while its coverage rose. Not changed tonight; a rubric decision for JD.
+across one repo, a dashboard repo and a wound-down repo moved rigour +0.2 in total, and one repo's
+depth FELL while its coverage rose. Not changed tonight; a rubric decision for the maintainer.
 
 
 ## Spec 0.10.5, 2026-12-19: a git repo is measured by what it tracks
 
-Reported by the jaklabs-crm session. The scanner walked the filesystem, so gitignored
-build output counted: jaklabs-website read 134 source files with `infrastructure/cdk.out/`
-built and 109 from a clean checkout of the same commit; jaklabs-crm's test functions read
+Found in a real fleet: the scanner walked the filesystem, so gitignored
+build output counted: a TypeScript site read 134 source files with `infrastructure/cdk.out/`
+built and 109 from a clean checkout of the same commit; one repo's test functions read
 952 dirty vs 913 clean. Files now come from `git ls-files` (filesystem walk only for a
 non-git directory), and cdk.out/.serverless/.aws-sam/.turbo/.vercel joined SKIP_DIRS.
 Also: a test RUNNER (run-tests.mjs, run_tests.py, test-runner.js) is no longer a test file.
@@ -396,13 +396,13 @@ Reference movers:
 | Mike Cao | 74 | 72 |
 
 
-## Spec 0.11.0, 2026-12-19: test depth reads what tests DO (JD's decision)
+## Spec 0.11.0, 2026-12-19: test depth reads what tests DO (the maintainer's decision)
 
-Two of the open rubric questions, decided by JD:
+Two of the open rubric questions, decided by the maintainer:
 
 - **Assertions:** `0.45 * band(assertions_per_test, 0, 3)` became `0.45 * asserting_share`,
   the share of tests that assert anything. The old form paid for fewer, fatter tests:
-  morrell added 18 focused tests and its quality fell 0.684 -> 0.674. A hollow test still
+  one repo added 18 focused tests and its quality fell 0.684 -> 0.674. A hollow test still
   scores zero.
 - **Edge cases:** judged from CODE, not words. A test counts when it expects a throw or
   rejection, passes or expects null/None/undefined/NaN, uses an empty collection or string,
@@ -410,9 +410,9 @@ Two of the open rubric questions, decided by JD:
   count; in JS the old rule counted failure words anywhere in the FILE. JS tests are now
   judged per test (declaration to next declaration), which also gives a per-test assert.
 
-Fleet effect, old -> new rigour: trading-bot 3.7 -> 3.9, trading-hub 5.4 -> 5.6,
-morrell-ministries-website 5.4 -> 5.5, jaklabs-crm 6.2 -> 6.3, quarry 6.8 -> 6.9, and
-haslett-website 5.9 -> 5.8 (edge 0.98 -> 0.32: its tests read pages as text; the old 0.98
+Fleet effect, old -> new rigour: a wound-down repo 3.7 -> 3.9, a dashboard repo 5.4 -> 5.6,
+a finished site 5.4 -> 5.5, jaklabs-crm 6.2 -> 6.3, one repo 6.8 -> 6.9, and
+a Next.js site 5.9 -> 5.8 (edge 0.98 -> 0.32: its tests read pages as text; the old 0.98
 was vocabulary). The third question, cadence decay on finished repos, is NOT changed.
 
 | Person | 0.10.5 | 0.11.0 |
@@ -425,14 +425,14 @@ was vocabulary). The third question, cadence decay on finished repos, is NOT cha
 | Matt Pocock | 64 | 65 |
 
 
-## Spec 0.12.0, 2026-12-19: finished repos do not lose points (JD's decision)
+## Spec 0.12.0, 2026-12-19: finished repos do not lose points (the maintainer's decision)
 
 Cadence was active months / months from first to last commit, so a finished repo lost
 points the moment someone RETURNED to it: the new commit stretched the span across the
-quiet months. morrell-ministries-website fell 54 -> 53 and a grade for a test-only commit
+quiet months. a finished site fell 54 -> 53 and a grade for a test-only commit
 after seven quiet weeks. Now a run of 3+ empty months is DORMANCY and leaves the
 denominator (reported as `dormant_months`); shorter gaps inside active work still count.
-revisit_ratio still separates dump-and-run from maintained work. morrell: cadence
+revisit_ratio still separates dump-and-run from maintained work. one repo: cadence
 0.636 -> 1.0, judgment 6.1 -> 7.1, score 54 -> 56. Steady repos are unchanged.
 
 | Person | 0.11.0 | 0.12.0 |
