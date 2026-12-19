@@ -144,6 +144,22 @@
     "median": 76
   },
   {
+    "name": "Louis Lam",
+    "score": 77,
+    "grade": "Sealed",
+    "dimensions": {
+      "rigour": 8.6,
+      "architecture": 7.3,
+      "judgment": 8.5,
+      "transmission": 6.3
+    },
+    "repos": 1,
+    "focus": 1.0,
+    "consistency": 1.0,
+    "best": 77,
+    "median": 77
+  },
+  {
     "name": "Simon Willison",
     "score": 76,
     "grade": "Sealed",
@@ -176,6 +192,22 @@
     "median": 76
   },
   {
+    "name": "Peteris Caune",
+    "score": 76,
+    "grade": "Sealed",
+    "dimensions": {
+      "rigour": 8.8,
+      "architecture": 8.0,
+      "judgment": 8.1,
+      "transmission": 5.3
+    },
+    "repos": 1,
+    "focus": 1.0,
+    "consistency": 1.0,
+    "best": 76,
+    "median": 76
+  },
+  {
     "name": "Kent C. Dodds",
     "score": 74,
     "grade": "Sealed",
@@ -188,6 +220,22 @@
     "repos": 1,
     "focus": 1.0,
     "consistency": 0.384,
+    "best": 74,
+    "median": 74
+  },
+  {
+    "name": "Mike Cao",
+    "score": 74,
+    "grade": "Sealed",
+    "dimensions": {
+      "rigour": 8.4,
+      "architecture": 8.4,
+      "judgment": 8.4,
+      "transmission": 4.5
+    },
+    "repos": 1,
+    "focus": 1.0,
+    "consistency": 1.0,
     "best": 74,
     "median": 74
   },
@@ -238,6 +286,22 @@
     "consistency": 0.911,
     "best": 73,
     "median": 73
+  },
+  {
+    "name": "Elie Steinbock",
+    "score": 72,
+    "grade": "Sealed",
+    "dimensions": {
+      "rigour": 8.4,
+      "architecture": 7.9,
+      "judgment": 8.0,
+      "transmission": 4.4
+    },
+    "repos": 1,
+    "focus": 1.0,
+    "consistency": 1.0,
+    "best": 72,
+    "median": 72
   },
   {
     "name": "Ned Batchelder",
@@ -304,6 +368,22 @@
     "median": 66
   },
   {
+    "name": "Jason Miller",
+    "score": 64,
+    "grade": "Sealed",
+    "dimensions": {
+      "rigour": 9.4,
+      "architecture": 6.6,
+      "judgment": 2.4,
+      "transmission": 7.4
+    },
+    "repos": 3,
+    "focus": 0.335,
+    "consistency": 0.706,
+    "best": 70,
+    "median": 60
+  },
+  {
     "name": "Matt Pocock",
     "score": 64,
     "grade": "Sealed",
@@ -318,6 +398,22 @@
     "consistency": 0.649,
     "best": 66,
     "median": 59
+  },
+  {
+    "name": "George Wang",
+    "score": 63,
+    "grade": "Sealed",
+    "dimensions": {
+      "rigour": 5.5,
+      "architecture": 6.6,
+      "judgment": 7.4,
+      "transmission": 5.8
+    },
+    "repos": 3,
+    "focus": 0.548,
+    "consistency": 1.0,
+    "best": 63,
+    "median": 53
   },
   {
     "name": "Fabrice Bellard",

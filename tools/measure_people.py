@@ -40,7 +40,13 @@ PEOPLE = [
     ("Anthony Sottile", None, ["asottile__pyupgrade", "asottile__add-trailing-comma"]),
     ("Hynek Schlawack", None, ["hynek__structlog", "python-attrs__attrs"]),
     ("Ned Batchelder", None, ["nedbat__coveragepy"]),
-("Jason Miller", None, ["developit__mitt"]),
+    # Re-done 2026-12-18. mitt alone never qualified (one source file, under the
+    # 3-file floor), and his commits are split across three addresses, so he is
+    # measured over his larger repos with every address listed.
+    ("Jason Miller", ("jason@developit.ca", "developit@google.com",
+                      "developit@users.noreply.github.com"),
+     ["developit__htm", "developit__microbundle", "developit__redaxios",
+      "developit__unfetch", "developit__greenlet"]),
     ("Colin McDonnell", None, ["colinhacks__zod"]),
     ("Luke Edwards", None, ["lukeed__clsx", "lukeed__polka", "lukeed__uvu"]),
     ("Matteo Collina", None, ["pinojs__pino"]),
@@ -55,6 +61,27 @@ PEOPLE = [
     ("Matt Pocock", None,
      ["mattpocock__ts-reset", "mattpocock__evalite", "mattpocock__sandcastle",
       "mattpocock__ts-error-translator"]),
+    # Added 2026-12-18. EVERY address in these tuples was checked by hand against
+    # the repo's own `git log --format='%an <%ae>'`: each is the named person's,
+    # and GitHub noreply addresses are listed only where they carry the person's
+    # own handle (e.g. 3090527+elie222@). A tuple is the only way to count a
+    # person whose commits are split across addresses without guessing.
+    #
+    # George Wang: author of the agent-practice skill JD's audit doc draws on.
+    # Agent-era like Lauren Tan, but unlike her the commits are on his OWN repos
+    # under his own address, so identity still points at him -- some carry the
+    # author name "georgewangyu (AI Assistant)", counted as agent-directed.
+    ("George Wang", ("gywang912@gmail.com", "65862847+georgewangyu@users.noreply.github.com"),
+     ["georgewangyu__GeorgeCodingAgent", "georgewangyu__georgeskills",
+      "georgewangyu__liferepo", "georgewangyu__GeorgeVideoAgent"]),
+    # Solo product builders: people who build AND run a real product mostly
+    # alone, in the open -- the closest comparison to JD's own portfolio, which
+    # the library-author set above does not offer.
+    ("Peteris Caune", ("cuu508@gmail.com",), ["healthchecks__healthchecks"]),   # 94% of commits
+    ("Mike Cao", ("mike@mikecao.com", "moocao@gmail.com"), ["umami-software__umami"]),
+    ("Elie Steinbock", ("eliesteinbock@gmail.com", "3090527+elie222@users.noreply.github.com"),
+     ["elie222__inbox-zero"]),
+    ("Louis Lam", ("louislam@users.noreply.github.com",), ["louislam__uptime-kuma"]),
     # NOT MEASURABLE, deliberately absent: Lauren Tan (poteto, pstack). Her current
     # work is in cursor/plugins, a TEAM repo, where her commits carry a GitHub
     # noreply address this harness ignores and 604 commits are authored by
@@ -140,7 +167,8 @@ def main():
         if not addr:
             print(f"  skip {name}: no identity found")
             continue
-        p = build(paths, {addr}, min_share=0.10)
+        emails = set(addr) if isinstance(addr, tuple) else {addr}
+        p = build(paths, emails, min_share=0.10)
         if "error" in p:
             print(f"  skip {name}: {p['error']}")
             continue

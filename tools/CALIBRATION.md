@@ -347,3 +347,20 @@ Reference movers:
 | Person | 0.10.3 | 0.10.4 |
 |---|---|---|
 (none)
+
+
+## 2026-12-18: six people added to the reference set (spec 0.10.4)
+
+Jason Miller re-done over his larger repos (mitt alone is one source file), and five
+added: George Wang, and four solo product builders (Peteris Caune / healthchecks, Mike
+Cao / umami, Elie Steinbock / inbox-zero, Louis Lam / uptime-kuma). People may now
+carry several hand-verified addresses, because a single email split their history.
+
+| Person | before | now |
+|---|---|---|
+| Louis Lam | new | 77 |
+| Peteris Caune | new | 76 |
+| Mike Cao | new | 74 |
+| Elie Steinbock | new | 72 |
+| Jason Miller | new | 64 |
+| George Wang | new | 63 |

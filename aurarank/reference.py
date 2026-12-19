@@ -34,6 +34,11 @@ Caveats that belong with the numbers:
     her commits carry a GitHub noreply address and most commits are authored
     by "Cursor Agent". Identity here is the commit author, and when agents
     write the commits that identity no longer points at a person.
+  * Solo product builders (added 2026-12-18): Peteris Caune, Mike Cao, Elie
+    Steinbock and Louis Lam each build and run a real product largely alone, in
+    the open -- the comparison the library authors above cannot offer someone
+    who ships product. George Wang is agent-era like Lauren Tan, but his commits
+    are on his own repos under his own address, so identity still holds.
   * A low score is not a low opinion. Teaching artifacts like nanoGPT are
     deliberately unmaintained minimal code -- scoring them low on maintenance
     discipline is the tool working, not a judgement of the author.
@@ -77,17 +82,23 @@ REFERENCE: list[Ref] = [
     Ref('Sindre Sorhus', 79, 9.7, 7.8, 7.8, 6.3, 4),
     Ref('TJ Holowaychuk', 79, 9.5, 7.9, 8.9, 5.2, 1),
     Ref('Armin Ronacher', 77, 8.6, 7.9, 7.1, 7.2, 2),
+    Ref('Louis Lam', 77, 8.6, 7.3, 8.5, 6.3, 1),
     Ref('Simon Willison', 76, 9.7, 5.3, 7.9, 7.4, 4),
     Ref('Rich Harris', 76, 9.5, 6.3, 7.0, 7.8, 2),
+    Ref('Peteris Caune', 76, 8.8, 8.0, 8.1, 5.3, 1),
     Ref('Kent C. Dodds', 74, 8.4, 7.7, 6.3, 7.2, 1),
+    Ref('Mike Cao', 74, 8.4, 8.4, 8.4, 4.5, 1),
     Ref('Colin McDonnell', 73, 9.2, 7.5, 7.4, 5.2, 1),
     Ref('Feross Aboukhadijeh', 73, 9.4, 8.5, 4.0, 7.2, 1),
     Ref('Guillermo Rauch', 73, 8.7, 8.3, 6.6, 5.7, 1),
+    Ref('Elie Steinbock', 72, 8.4, 7.9, 8.0, 4.4, 1),
     Ref('Ned Batchelder', 71, 9.8, 4.5, 7.0, 7.1, 1),
     Ref('Luke Edwards', 71, 8.7, 8.2, 4.8, 6.7, 3),
     Ref('Mitchell Hashimoto', 70, 5.4, 7.7, 9.8, 5.2, 1),
     Ref('Anthony Sottile', 66, 9.3, 6.1, 7.1, 4.2, 2),
+    Ref('Jason Miller', 64, 9.4, 6.6, 2.4, 7.4, 3),
     Ref('Matt Pocock', 64, 8.4, 6.7, 5.6, 5.3, 4),
+    Ref('George Wang', 63, 5.5, 6.6, 7.4, 5.8, 3),
     Ref('Fabrice Bellard', 50, 5.0, 5.6, 7.6, 1.9, 1),
     Ref('Andrej Karpathy', 46, 1.8, 4.8, 4.6, 7.1, 3),
 ]
@@ -142,6 +153,12 @@ CONSIDERED: dict[str, tuple[str, ...]] = {
     'Matt Pocock': ('mattpocock__ts-reset', 'mattpocock__evalite', 'mattpocock__sandcastle', 'mattpocock__ts-error-translator',),
     'Anthony Sottile': ('asottile__pyupgrade', 'asottile__add-trailing-comma',),
     'Fabrice Bellard': ('bellard__quickjs',),
+    'Jason Miller': ('developit__htm', 'developit__microbundle', 'developit__redaxios', 'developit__unfetch', 'developit__greenlet',),
+    'George Wang': ('georgewangyu__GeorgeCodingAgent', 'georgewangyu__georgeskills', 'georgewangyu__liferepo', 'georgewangyu__GeorgeVideoAgent',),
+    'Peteris Caune': ('healthchecks__healthchecks',),
+    'Mike Cao': ('umami-software__umami',),
+    'Elie Steinbock': ('elie222__inbox-zero',),
+    'Louis Lam': ('louislam__uptime-kuma',),
     'Andrej Karpathy': ('karpathy__nanoGPT', 'karpathy__micrograd', 'karpathy__minGPT', 'karpathy__nn-zero-to-hero',),
 }
 
