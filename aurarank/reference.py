@@ -59,7 +59,7 @@ class Ref(NamedTuple):
         return round((self.architecture + self.judgment) / 2, 2)
 
 MEASURED_AT = "2026-12-18"
-SPEC = "0.10.3"
+SPEC = "0.10.4"
 
 # Re-measured 2026-12-18: every repository fetched to its current default branch,
 # then scored by the SAME scanner users are scored by. Until then the set was

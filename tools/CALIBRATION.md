@@ -328,3 +328,22 @@ Reference movers:
 | Person | 0.10.2 | 0.10.3 |
 |---|---|---|
 (none)
+
+
+## Spec 0.10.4, 2026-12-18: App Router entry files left the reach denominator
+
+Reported by the morrell session. Module reach divided by ALL source files, including Next.js
+`app/**/page|layout|loading|error|not-found|...` files that the framework loads by name and
+nothing imports. morrell-ministries-website's tests import all six src/lib modules and read
+0.113 (23 of 53 files were page/layout; haslett-website 82 of 143). They are now excluded from
+the reach denominator only; breadth still counts them; route.ts stays. morrell reach
+0.113 -> 0.2.
+
+OPEN, not changed: assertions-per-test (weight 0.45) rewards fewer, fatter tests. morrell
+added 18 focused tests and quality fell 0.684 -> 0.674. A rubric question, not a bug.
+
+Reference movers:
+
+| Person | 0.10.3 | 0.10.4 |
+|---|---|---|
+(none)

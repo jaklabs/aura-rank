@@ -203,6 +203,17 @@ def test_node_subtests_still_count():
     a = langs.analyze_tests_js("test('outer', async (t) => { await t.test('inner', () => { assert.ok(1); }); });")
     assert a["test_fns"] == 2, a
 
+
+def test_app_router_entry_files_are_not_reachable_modules():
+    """Regression reported by the morrell session, 2026-12-18."""
+    from aurarank.scan import is_app_entry
+    for p in ["src/app/page.tsx", "src/app/donate/layout.tsx", "app/blog/[slug]/page.tsx",
+              "src/app/not-found.tsx", "src/app/sitemap.ts"]:
+        assert is_app_entry(p), p
+    for p in ["src/app/api/contact/route.ts", "src/lib/mailer.ts", "src/components/page.tsx",
+              "src/pages/page.py", "src/app/lib/layout-utils.ts"]:
+        assert not is_app_entry(p), p
+
 if __name__ == "__main__":
     fails = 0
     for name, fn in sorted(globals().items()):

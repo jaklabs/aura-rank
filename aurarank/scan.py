@@ -40,7 +40,7 @@ from pathlib import Path
 
 from . import langs
 
-SPEC_VERSION = "0.10.3"
+SPEC_VERSION = "0.10.4"
 
 
 def stable_hash(text: str) -> str:
@@ -478,6 +478,36 @@ def tree_signals(repo: Path) -> tuple[dict, list[Path], list[Path]]:
 # AST — parsed locally, only distributions emitted
 # --------------------------------------------------------------------------
 
+# Files a framework loads by NAME from a Next.js app/ directory. Nothing imports
+# them, so no test can "reach" them, and counting them in reach's denominator
+# capped every App Router repo: morrell-ministries-website's suite imports all six
+# of its src/lib modules and still read 0.113, because 23 of its 53 source files
+# were page/layout. Excluded from the reach denominator ONLY -- breadth (test files
+# per source file) still counts them. route.ts stays: handlers are importable.
+_APP_ENTRY = {"page", "layout", "loading", "error", "not-found", "template",
+              "default", "global-error", "opengraph-image", "twitter-image",
+              "icon", "apple-icon", "sitemap", "robots", "manifest"}
+_JSTS = {".js", ".jsx", ".ts", ".tsx", ".mjs", ".mts"}
+
+
+def is_app_entry(rel: str) -> bool:
+    parts = rel.replace("\\", "/").split("/")
+    stem, _, ext = parts[-1].rpartition(".")
+    return "app" in parts[:-1] and stem in _APP_ENTRY and f".{ext}" in _JSTS
+
+
+def reachable_modules(src: list[Path], repo: Path) -> int:
+    """Source files a test could import: all of them, minus framework entry files."""
+    n = 0
+    for p in src:
+        try:
+            rel = str(p.relative_to(repo))
+        except ValueError:
+            rel = str(p)
+        n += not is_app_entry(rel)
+    return n
+
+
 def test_signals(tests: list[Path], source_modules: int, cap: int = 200) -> dict | None:
     """Judge the test suite itself, not how many files it spans.
 
@@ -688,7 +718,7 @@ def scan(path: str) -> dict:
     g = git_signals(repo)
     t, src, test_files = tree_signals(repo)
     p = code_signals(src)
-    tq = test_signals(test_files, t["source_files"])
+    tq = test_signals(test_files, reachable_modules(src, repo))
     s = score(g, t, p, tq)
 
     return {
