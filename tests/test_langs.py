@@ -291,6 +291,30 @@ def test_a_hollow_js_test_does_not_assert():
     a = langs.analyze_tests_js("test('a', () => { add(1, 2); });\ntest('b', () => { assert.ok(add(1, 2)); });")
     assert a["asserting_fns"] == 1, a
 
+
+# --- spec 0.12.0 (JD, 2026-12-19): finished repos do not lose points -------------
+
+def test_returning_to_a_finished_repo_does_not_lower_cadence():
+    """morrell-ministries-website: steady work, seven quiet weeks, then one test-only
+    commit. The return must not count the quiet stretch against the repo."""
+    from aurarank.scan import cadence
+    steady = {f"2026-{m:02d}" for m in range(1, 7)}            # Jan..Jun, every month
+    assert cadence(steady) == 1.0
+    assert cadence(steady | {"2026-12"}) == 1.0               # back in Dec after 5 empty
+
+
+def test_gaps_inside_active_work_still_count():
+    from aurarank.scan import cadence
+    every_other = {f"2026-{m:02d}" for m in (1, 3, 5, 7, 9, 11)}
+    assert cadence(every_other) == 0.545, cadence(every_other)   # 6 of 11
+    assert cadence({"2026-01", "2026-03"}) == 0.667             # a 1-month gap counts
+
+
+def test_dormancy_is_reported_not_hidden():
+    from aurarank.scan import dormant_months
+    assert dormant_months({"2026-01", "2026-02", "2026-09"}) == 6
+    assert dormant_months({"2026-01", "2026-03"}) == 0
+
 if __name__ == "__main__":
     fails = 0
     for name, fn in sorted(globals().items()):

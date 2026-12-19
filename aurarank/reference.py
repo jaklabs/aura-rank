@@ -64,7 +64,7 @@ class Ref(NamedTuple):
         return round((self.architecture + self.judgment) / 2, 2)
 
 MEASURED_AT = "2026-12-18"
-SPEC = "0.11.0"
+SPEC = "0.12.0"
 
 # Re-measured 2026-12-18: every repository fetched to its current default branch,
 # then scored by the SAME scanner users are scored by. Until then the set was
@@ -73,34 +73,34 @@ SPEC = "0.11.0"
 # per-person split of how much each score moved from code vs. from spec.
 
 REFERENCE: list[Ref] = [
-    Ref('Will McGugan', 84, 9.1, 7.1, 8.1, 9.3, 2),
+    Ref('Will McGugan', 84, 9.1, 7.1, 8.2, 9.3, 2),
     Ref('Hynek Schlawack', 84, 9.8, 5.8, 9.2, 8.4, 2),
+    Ref('Sebastian Ramirez', 83, 9.7, 8.1, 7.8, 7.3, 4),
     Ref('Matteo Collina', 83, 9.7, 8.2, 8.0, 7.3, 1),
     Ref('David Lord', 82, 9.8, 7.3, 8.1, 7.8, 4),
-    Ref('Sebastian Ramirez', 82, 9.7, 8.1, 7.6, 7.3, 4),
-    Ref('Tom Christie', 80, 9.8, 7.1, 7.5, 7.8, 2),
-    Ref('Sindre Sorhus', 79, 9.6, 7.8, 7.8, 6.3, 4),
-    Ref('TJ Holowaychuk', 79, 9.5, 7.9, 8.9, 5.2, 1),
-    Ref('Simon Willison', 77, 9.9, 5.3, 7.9, 7.4, 4),
+    Ref('Tom Christie', 80, 9.8, 7.1, 7.6, 7.8, 2),
+    Ref('Kent C. Dodds', 80, 8.5, 7.7, 8.5, 7.2, 1),
+    Ref('Sindre Sorhus', 79, 9.6, 7.8, 7.9, 6.3, 4),
+    Ref('TJ Holowaychuk', 78, 9.5, 7.9, 8.8, 5.2, 1),
+    Ref('Simon Willison', 77, 9.9, 5.3, 8.0, 7.4, 4),
     Ref('Armin Ronacher', 77, 8.5, 7.9, 7.1, 7.2, 2),
     Ref('Louis Lam', 77, 8.7, 7.3, 8.5, 6.3, 1),
     Ref('Rich Harris', 76, 9.6, 6.3, 7.0, 7.8, 2),
     Ref('Peteris Caune', 76, 8.9, 8.0, 8.1, 5.3, 1),
-    Ref('Kent C. Dodds', 74, 8.5, 7.7, 6.3, 7.2, 1),
+    Ref('Luke Edwards', 75, 8.8, 8.2, 6.1, 6.7, 3),
+    Ref('Feross Aboukhadijeh', 74, 9.4, 8.5, 4.4, 7.2, 1),
     Ref('Colin McDonnell', 73, 9.1, 7.5, 7.4, 5.2, 1),
-    Ref('Feross Aboukhadijeh', 73, 9.4, 8.5, 4.0, 7.2, 1),
     Ref('Guillermo Rauch', 73, 8.7, 8.3, 6.6, 5.7, 1),
     Ref('Mike Cao', 73, 8.4, 7.8, 8.4, 4.5, 1),
     Ref('Elie Steinbock', 72, 8.4, 7.6, 8.4, 4.4, 1),
     Ref('Ned Batchelder', 71, 9.9, 4.5, 7.0, 7.1, 1),
-    Ref('Luke Edwards', 71, 8.8, 8.2, 4.8, 6.7, 3),
-    Ref('Mitchell Hashimoto', 70, 5.4, 7.7, 9.8, 5.2, 1),
-    Ref('Anthony Sottile', 67, 9.5, 6.1, 7.1, 4.2, 2),
-    Ref('Matt Pocock', 65, 8.5, 6.7, 5.6, 5.3, 4),
-    Ref('Jason Miller', 64, 9.3, 6.6, 2.4, 7.4, 3),
+    Ref('Mitchell Hashimoto', 70, 5.4, 7.7, 9.7, 5.2, 1),
+    Ref('Anthony Sottile', 68, 9.5, 6.1, 7.3, 4.2, 2),
+    Ref('Jason Miller', 67, 9.3, 6.6, 3.5, 7.4, 3),
+    Ref('Matt Pocock', 66, 8.5, 6.7, 6.1, 5.3, 4),
     Ref('George Wang', 63, 5.5, 6.6, 7.4, 5.8, 3),
-    Ref('Fabrice Bellard', 50, 4.8, 5.6, 7.6, 1.9, 1),
-    Ref('Andrej Karpathy', 46, 1.8, 4.8, 4.6, 7.1, 3),
+    Ref('Fabrice Bellard', 53, 4.8, 5.6, 8.9, 1.9, 1),
+    Ref('Andrej Karpathy', 51, 1.7, 5.2, 6.8, 6.4, 3),
 ]
 
 def position(score: int) -> dict:

@@ -40,7 +40,7 @@ from pathlib import Path
 
 from . import langs
 
-SPEC_VERSION = "0.11.0"
+SPEC_VERSION = "0.12.0"
 
 
 def stable_hash(text: str) -> str:
@@ -130,6 +130,41 @@ def _git(repo: Path, *args: str, timeout: int = 60) -> str | None:
         return None
 
 
+# A run of this many EMPTY calendar months or more is dormancy -- the project was
+# finished or paused -- and is left out of cadence's denominator (spec 0.12.0,
+# JD's call 2026-12-19). Shorter gaps inside active work still count against it.
+#
+# Why: cadence was active months / months from first to last commit, so a
+# finished repo lost points the moment anyone RETURNED to it -- the new commit
+# stretched the span across the quiet weeks. morrell-ministries-website dropped a
+# grade (54 -> 53) for a test-only commit after seven quiet weeks. That punished
+# exactly the maintenance the tool says it rewards. revisit_ratio (45% of
+# judgment) still separates dump-and-run work from maintained work.
+DORMANT_GAP = 3
+
+
+def _month_index(m: str) -> int:
+    return int(m[:4]) * 12 + int(m[5:7]) - 1
+
+
+def _gaps(months: set[str]) -> list[int]:
+    """Empty months between consecutive active months."""
+    idx = sorted(_month_index(m) for m in months)
+    return [b - a - 1 for a, b in zip(idx, idx[1:])]
+
+
+def dormant_months(months: set[str]) -> int:
+    return sum(g for g in _gaps(months) if g >= DORMANT_GAP)
+
+
+def cadence(months: set[str]) -> float:
+    """Active months over WORKING months: the span minus dormant stretches."""
+    if not months:
+        return 0.0
+    working = len(months) + sum(g for g in _gaps(months) if g < DORMANT_GAP)
+    return round(min(1.0, len(months) / working), 3)
+
+
 def git_signals(repo: Path) -> dict:
     """Cadence and maintenance, derived purely from commit metadata."""
     log = _git(repo, "log", "--all", "--pretty=format:%at|%aE|%cI")
@@ -182,7 +217,8 @@ def git_signals(repo: Path) -> dict:
         "tenure_days": tenure_days,
         "active_months": len(months),
         "span_months": span_months,
-        "cadence": round(min(1.0, len(months) / span_months), 3),
+        "cadence": cadence(months),
+        "dormant_months": dormant_months(months),
         "commits": total,
         "contributors": len(authors),
         "bus_factor": bus,

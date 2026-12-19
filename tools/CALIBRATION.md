@@ -423,3 +423,27 @@ was vocabulary). The third question, cadence decay on finished repos, is NOT cha
 | Mike Cao | 72 | 73 |
 | Anthony Sottile | 66 | 67 |
 | Matt Pocock | 64 | 65 |
+
+
+## Spec 0.12.0, 2026-12-19: finished repos do not lose points (JD's decision)
+
+Cadence was active months / months from first to last commit, so a finished repo lost
+points the moment someone RETURNED to it: the new commit stretched the span across the
+quiet months. morrell-ministries-website fell 54 -> 53 and a grade for a test-only commit
+after seven quiet weeks. Now a run of 3+ empty months is DORMANCY and leaves the
+denominator (reported as `dormant_months`); shorter gaps inside active work still count.
+revisit_ratio still separates dump-and-run from maintained work. morrell: cadence
+0.636 -> 1.0, judgment 6.1 -> 7.1, score 54 -> 56. Steady repos are unchanged.
+
+| Person | 0.11.0 | 0.12.0 |
+|---|---|---|
+| Sebastian Ramirez | 82 | 83 |
+| Kent C. Dodds | 74 | 80 |
+| TJ Holowaychuk | 79 | 78 |
+| Luke Edwards | 71 | 75 |
+| Feross Aboukhadijeh | 73 | 74 |
+| Anthony Sottile | 67 | 68 |
+| Jason Miller | 64 | 67 |
+| Matt Pocock | 65 | 66 |
+| Fabrice Bellard | 50 | 53 |
+| Andrej Karpathy | 46 | 51 |
