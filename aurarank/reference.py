@@ -21,8 +21,12 @@ would be the exact dishonesty the project exists to avoid.
 
 Caveats that belong with the numbers:
   * Some portfolios are a single repository. Thin, and marked by `repos`.
-  * Every entry is IDENTITY-VERIFIED: the dominant commit author in the repos
-    must match the named person, or the entry is dropped. An earlier run of the
+  * Every entry is IDENTITY-VERIFIED, by one of two routes, or it is dropped:
+    the dominant commit author in the repos must match the named person, OR
+    each email address listed for them in tools/measure_people.py was checked
+    by hand against that repo's own `git log --format='%an <%ae>'` (needed when
+    a person's commits are split across addresses or sit under a GitHub
+    noreply handle). An earlier run of the
     harness inferred "whoever committed most" and would have credited John Gee's
     work on commander.js to TJ Holowaychuk, and two commits by a contributor to
     John Carmack. Nothing here is attributed on a guess.
