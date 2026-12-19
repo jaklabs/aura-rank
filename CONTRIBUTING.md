@@ -12,7 +12,7 @@ python3 tests/test_portfolio.py
 ```
 
 No dependencies, no fixtures to install, under a second. CI runs all three on Python
-3.9 through 3.13.
+3.10 through 3.13.
 
 ## The one rule that cannot bend
 

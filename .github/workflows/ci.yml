@@ -29,9 +29,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # 3.9 is the floor the README promises. It is in the matrix so that promise
-        # is checked rather than assumed -- walrus-free, no 3.10+ syntax.
-        python: ['3.9', '3.10', '3.11', '3.12', '3.13']
+        # 3.10 is the floor the README promises. It is in the matrix so that promise
+        # is checked rather than assumed. The floor was 3.9 until 2026-12-19: GitHub's
+        # Ubuntu 26.04 runners no longer carry 3.9 (end of life Oct 2025), so that job
+        # could not even start and CI was red from 2026-11-12. A floor CI cannot check
+        # is a claim, not a guarantee.
+        python: ['3.10', '3.11', '3.12', '3.13']
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

@@ -187,7 +187,7 @@ python3 -m aurarank.scan ~/code/your-project --print  # audit the exact payload
 python3 -m aurarank.scan ~/code/your-project --json me.json
 ```
 
-Requires Python 3.9+ and `git`. Nothing else. There are no dependencies, deliberately —
+Requires Python 3.10+ and `git`. Nothing else. There are no dependencies, deliberately —
 a tool that asks you to trust it should not ask you to install forty packages first.
 
 Scanning several repositories at once:
