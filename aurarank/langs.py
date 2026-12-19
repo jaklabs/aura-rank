@@ -308,12 +308,55 @@ def analyze_js(src: str, typed_lang: bool) -> dict:
 # Test quality
 # ---------------------------------------------------------------------------
 
-# Markers of a test that exercises a failure path rather than a happy one.
-_EDGE = re.compile(
-    r"\b(None|null|undefined|empty|blank|nan|void|voided|raises|assertRaises"
-    r"|pytest\.raises|toThrow|Error|Exception|invalid|missing|absent|negative"
-    r"|zero|boundary|duplicate|conflict|timeout|malformed|stale|never|not_|no_"
-    r"|without|fails|failure|wrong|corrupt|unclear|ambiguous)\b", re.I)
+# Edge coverage is judged from what a test DOES, not what it is called (spec
+# 0.11.0, JD's call 2026-12-19). The old word list matched names, comments and
+# strings -- in JS it counted failure words ANYWHERE in the file -- so a suite
+# named for mechanisms read low however hard it pushed on failure paths
+# (trading-bot 0.18). A test now counts as an edge case when its CODE: expects a
+# throw/rejection, passes or expects a null value, uses an empty collection or
+# string, a negative number, or an HTTP 4xx/5xx status.
+_EDGE_JS_CODE = re.compile(
+    r"\b(?:null|undefined|NaN|Infinity)\b"
+    r"|\b(?:throws|rejects|doesNotReject|toThrow\w*|toBeNull|toBeUndefined|toBeNaN)\b"
+    r"|\[\s*\]|\{\s*\}"
+    r"|(?<![\w.)\]])-\s*\d"
+    r"|\b[45]\d\d\b")
+_EDGE_JS_EMPTY_STR = re.compile(r"""(?<![\w\\])(?:''|""|``)""")
+_PY_RAISES = {"raises", "assertRaises", "assertRaisesRegex", "assertIsNone",
+              "assertIsNotNone", "assertWarns"}
+
+
+def _py_edge(fn) -> bool:
+    """Does this test function's CODE push on a failure path? Names excluded."""
+    for x in ast.walk(fn):
+        if isinstance(x, ast.Constant):
+            v = x.value
+            if v is None or v == "" or v == b"":
+                return True
+            if isinstance(v, int) and not isinstance(v, bool) and 400 <= v <= 599:
+                return True
+            if isinstance(v, float) and v != v:
+                return True
+        elif isinstance(x, ast.UnaryOp) and isinstance(x.op, ast.USub) \
+                and isinstance(x.operand, ast.Constant) \
+                and isinstance(x.operand.value, (int, float)):
+            return True
+        elif isinstance(x, (ast.List, ast.Tuple, ast.Set)) and not x.elts \
+                and isinstance(getattr(x, "ctx", ast.Load()), ast.Load):
+            return True
+        elif isinstance(x, ast.Dict) and not x.keys:
+            return True
+        elif isinstance(x, ast.Call):
+            f = x.func
+            name = f.attr if isinstance(f, ast.Attribute) else getattr(f, "id", "")
+            if name in _PY_RAISES:
+                return True
+            if name == "float" and x.args and isinstance(x.args[0], ast.Constant) \
+                    and str(x.args[0].value).lower() in ("nan", "inf", "-inf"):
+                return True
+    return False
+
+
 # `assert(?:\.\w+)*` -- not just `assert(` -- because Node's built-in runner is
 # written `assert.equal(...)`, `assert.ok(...)`, `assert.strict.deepEqual(...)`.
 # The bare form missed every one: jaklabs-website's machine-auth.test.ts held 18
@@ -348,7 +391,8 @@ def analyze_tests_python(src: str) -> dict:
     separate nineteen regression tests from eighty-three empty files, which a
     file-count ratio cannot do at all.
     """
-    out = {"test_fns": 0, "assertions": 0, "edge_fns": 0, "modules": set()}
+    out = {"test_fns": 0, "assertions": 0, "asserting_fns": 0, "edge_fns": 0,
+           "modules": set()}
     try:
         tree = ast.parse(src)
     except (SyntaxError, ValueError):
@@ -371,7 +415,8 @@ def analyze_tests_python(src: str) -> dict:
                      if isinstance(x, ast.Call) and isinstance(x.func, ast.Attribute)
                      and x.func.attr.startswith(("assert", "raises", "expect")))
             out["assertions"] += n
-            if _EDGE.search(body):
+            out["asserting_fns"] += n > 0
+            if _py_edge(node):
                 out["edge_fns"] += 1
     return out
 
@@ -382,23 +427,35 @@ def analyze_tests_js(src: str) -> dict:
     # `\b` alone let `/re/.test(x)` and `VERBS.test(src)` through: verdikt's
     # regex-heavy guards read as 160 "tests" that were all RegExp calls, and a
     # depth score got computed from noise instead of being None (2026-12-18).
-    fns = len(re.findall(r"(?<![.\w$])(?:it|test)\s*\(|(?<![.\w$])t\.test\s*\(", code))
+    starts = [m.start() for m in re.finditer(
+        r"(?<![.\w$])(?:it|test)\s*\(|(?<![.\w$])t\.test\s*\(", code)]
+    fns = len(starts)
     asserts = len(_JS_ASSERT.findall(code))
-    edges = len(_EDGE.findall(src))
+    # Per test: the span from one declaration to the next. Approximate -- a shared
+    # helper defined between tests lands in the earlier one -- but it lets each
+    # test be judged on its own body, which a file-wide count cannot.
+    asserting = edges = 0
+    for i, a in enumerate(starts):
+        b = starts[i + 1] if i + 1 < len(starts) else len(code)
+        seg_code, seg_raw = code[a:b], src[a:b]
+        if _JS_ASSERT.search(seg_code):
+            asserting += 1
+        if _EDGE_JS_CODE.search(seg_code) or _EDGE_JS_EMPTY_STR.search(seg_raw):
+            edges += 1
     # Module paths live in string literals, which _blank_noncode erased -- that is
     # why reach read EMPTY. Match the raw source, then keep a match only where its
     # keyword survived blanking: an import quoted inside a comment does not count.
     mods = {_js_local_module(m.group(1)) for m in _JS_LOCAL_IMPORT.finditer(src)
             if not code[m.start():m.start() + 1].isspace()}
-    return {"test_fns": fns, "assertions": asserts,
-            "edge_fns": min(fns, edges), "modules": mods}
+    return {"test_fns": fns, "assertions": asserts, "asserting_fns": asserting,
+            "edge_fns": edges, "modules": mods}
 
 
 def test_quality(acc: dict, source_modules: int) -> dict | None:
     """0..1, or None when there are no tests to judge.
 
     Three things, none of them a count of files:
-      assertion density -- a test that asserts nothing is theatre
+      asserting share   -- a test that asserts nothing is theatre
       edge coverage     -- tests that exercise failure paths, not just happy ones
       module reach      -- how much of the package the suite actually touches
     """
@@ -406,17 +463,23 @@ def test_quality(acc: dict, source_modules: int) -> dict | None:
     if not fns:
         return None
     per_test = acc["assertions"] / fns
+    # Spec 0.11.0 (JD, 2026-12-19): the SHARE of tests that assert anything, not
+    # assertions per test banded to 3. The old form paid for fewer, fatter tests:
+    # morrell added 18 focused tests and its quality FELL. A hollow test still
+    # scores zero here; a one-assertion test is no longer worth a third of one.
+    asserting = acc.get("asserting_fns", 0) / fns
     edge = acc["edge_fns"] / fns
     reach = (len(acc["modules"]) / source_modules) if source_modules else 0.0
 
     def band(v, lo, hi):
         return max(0.0, min(1.0, (v - lo) / (hi - lo))) if hi > lo else 0.0
 
-    score = (0.45 * band(per_test, 0, 3.0)
+    score = (0.45 * asserting
              + 0.35 * band(edge, 0, 0.5)
              + 0.20 * band(reach, 0, 0.4))
     return {"test_functions": fns,
             "assertions_per_test": round(per_test, 2),
+            "asserting_share": round(asserting, 3),
             "edge_case_ratio": round(edge, 2),
             "module_reach": round(reach, 3),
             "quality": round(score, 3)}

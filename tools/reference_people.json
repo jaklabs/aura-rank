@@ -4,7 +4,7 @@
     "score": 84,
     "grade": "Sovereign",
     "dimensions": {
-      "rigour": 9.0,
+      "rigour": 9.1,
       "architecture": 7.1,
       "judgment": 8.1,
       "transmission": 9.3
@@ -12,15 +12,15 @@
     "repos": 2,
     "focus": 0.5,
     "consistency": 0.977,
-    "best": 87,
-    "median": 83
+    "best": 88,
+    "median": 84
   },
   {
     "name": "Hynek Schlawack",
-    "score": 83,
+    "score": 84,
     "grade": "Sovereign",
     "dimensions": {
-      "rigour": 9.7,
+      "rigour": 9.8,
       "architecture": 5.8,
       "judgment": 9.2,
       "transmission": 8.4
@@ -28,7 +28,7 @@
     "repos": 2,
     "focus": 0.5,
     "consistency": 0.981,
-    "best": 86,
+    "best": 87,
     "median": 83
   },
   {
@@ -36,7 +36,7 @@
     "score": 83,
     "grade": "Sovereign",
     "dimensions": {
-      "rigour": 9.6,
+      "rigour": 9.7,
       "architecture": 8.2,
       "judgment": 8.0,
       "transmission": 7.3
@@ -52,7 +52,7 @@
     "score": 82,
     "grade": "Sovereign",
     "dimensions": {
-      "rigour": 9.7,
+      "rigour": 9.8,
       "architecture": 7.3,
       "judgment": 8.1,
       "transmission": 7.8
@@ -61,14 +61,14 @@
     "focus": 0.254,
     "consistency": 0.987,
     "best": 84,
-    "median": 80
+    "median": 81
   },
   {
     "name": "Sebastian Ramirez",
     "score": 82,
     "grade": "Sovereign",
     "dimensions": {
-      "rigour": 9.6,
+      "rigour": 9.7,
       "architecture": 8.1,
       "judgment": 7.6,
       "transmission": 7.3
@@ -84,7 +84,7 @@
     "score": 80,
     "grade": "Sovereign",
     "dimensions": {
-      "rigour": 9.7,
+      "rigour": 9.8,
       "architecture": 7.1,
       "judgment": 7.5,
       "transmission": 7.8
@@ -100,7 +100,7 @@
     "score": 79,
     "grade": "Sovereign",
     "dimensions": {
-      "rigour": 9.7,
+      "rigour": 9.6,
       "architecture": 7.8,
       "judgment": 7.8,
       "transmission": 6.3
@@ -108,7 +108,7 @@
     "repos": 4,
     "focus": 0.267,
     "consistency": 0.968,
-    "best": 81,
+    "best": 80,
     "median": 75
   },
   {
@@ -128,27 +128,27 @@
     "median": 79
   },
   {
-    "name": "Rich Harris",
+    "name": "Simon Willison",
     "score": 77,
     "grade": "Sealed",
     "dimensions": {
-      "rigour": 9.6,
-      "architecture": 6.7,
-      "judgment": 6.5,
-      "transmission": 7.9
+      "rigour": 9.9,
+      "architecture": 5.3,
+      "judgment": 7.9,
+      "transmission": 7.4
     },
-    "repos": 2,
-    "focus": 0.559,
-    "consistency": 1.0,
-    "best": 77,
-    "median": 76
+    "repos": 4,
+    "focus": 0.3,
+    "consistency": 0.982,
+    "best": 82,
+    "median": 75
   },
   {
     "name": "Armin Ronacher",
     "score": 77,
     "grade": "Sealed",
     "dimensions": {
-      "rigour": 8.6,
+      "rigour": 8.5,
       "architecture": 7.9,
       "judgment": 7.1,
       "transmission": 7.2
@@ -164,7 +164,7 @@
     "score": 77,
     "grade": "Sealed",
     "dimensions": {
-      "rigour": 8.6,
+      "rigour": 8.7,
       "architecture": 7.3,
       "judgment": 8.5,
       "transmission": 6.3
@@ -176,27 +176,27 @@
     "median": 77
   },
   {
-    "name": "Simon Willison",
+    "name": "Rich Harris",
     "score": 76,
     "grade": "Sealed",
     "dimensions": {
-      "rigour": 9.7,
-      "architecture": 5.3,
-      "judgment": 7.9,
-      "transmission": 7.4
+      "rigour": 9.6,
+      "architecture": 6.3,
+      "judgment": 7.0,
+      "transmission": 7.8
     },
-    "repos": 4,
-    "focus": 0.3,
-    "consistency": 0.982,
-    "best": 81,
-    "median": 75
+    "repos": 2,
+    "focus": 0.559,
+    "consistency": 1.0,
+    "best": 77,
+    "median": 76
   },
   {
     "name": "Peteris Caune",
     "score": 76,
     "grade": "Sealed",
     "dimensions": {
-      "rigour": 8.8,
+      "rigour": 8.9,
       "architecture": 8.0,
       "judgment": 8.1,
       "transmission": 5.3
@@ -212,7 +212,7 @@
     "score": 74,
     "grade": "Sealed",
     "dimensions": {
-      "rigour": 8.4,
+      "rigour": 8.5,
       "architecture": 7.7,
       "judgment": 6.3,
       "transmission": 7.2
@@ -228,7 +228,7 @@
     "score": 73,
     "grade": "Sealed",
     "dimensions": {
-      "rigour": 9.2,
+      "rigour": 9.1,
       "architecture": 7.5,
       "judgment": 7.4,
       "transmission": 5.2
@@ -273,10 +273,10 @@
   },
   {
     "name": "Mike Cao",
-    "score": 72,
+    "score": 73,
     "grade": "Sealed",
     "dimensions": {
-      "rigour": 8.3,
+      "rigour": 8.4,
       "architecture": 7.8,
       "judgment": 8.4,
       "transmission": 4.5
@@ -284,8 +284,8 @@
     "repos": 1,
     "focus": 1.0,
     "consistency": 1.0,
-    "best": 72,
-    "median": 72
+    "best": 73,
+    "median": 73
   },
   {
     "name": "Elie Steinbock",
@@ -308,7 +308,7 @@
     "score": 71,
     "grade": "Sealed",
     "dimensions": {
-      "rigour": 9.8,
+      "rigour": 9.9,
       "architecture": 4.5,
       "judgment": 7.0,
       "transmission": 7.1
@@ -324,7 +324,7 @@
     "score": 71,
     "grade": "Sealed",
     "dimensions": {
-      "rigour": 8.7,
+      "rigour": 8.8,
       "architecture": 8.2,
       "judgment": 4.8,
       "transmission": 6.7
@@ -353,10 +353,10 @@
   },
   {
     "name": "Anthony Sottile",
-    "score": 66,
+    "score": 67,
     "grade": "Sealed",
     "dimensions": {
-      "rigour": 9.3,
+      "rigour": 9.5,
       "architecture": 6.1,
       "judgment": 7.1,
       "transmission": 4.2
@@ -364,31 +364,15 @@
     "repos": 2,
     "focus": 0.514,
     "consistency": 0.872,
-    "best": 67,
-    "median": 66
-  },
-  {
-    "name": "Jason Miller",
-    "score": 64,
-    "grade": "Sealed",
-    "dimensions": {
-      "rigour": 9.4,
-      "architecture": 6.6,
-      "judgment": 2.4,
-      "transmission": 7.4
-    },
-    "repos": 3,
-    "focus": 0.335,
-    "consistency": 0.706,
-    "best": 70,
-    "median": 60
+    "best": 68,
+    "median": 67
   },
   {
     "name": "Matt Pocock",
-    "score": 64,
+    "score": 65,
     "grade": "Sealed",
     "dimensions": {
-      "rigour": 8.4,
+      "rigour": 8.5,
       "architecture": 6.7,
       "judgment": 5.6,
       "transmission": 5.3
@@ -396,8 +380,24 @@
     "repos": 4,
     "focus": 0.266,
     "consistency": 0.649,
-    "best": 66,
+    "best": 67,
     "median": 59
+  },
+  {
+    "name": "Jason Miller",
+    "score": 64,
+    "grade": "Sealed",
+    "dimensions": {
+      "rigour": 9.3,
+      "architecture": 6.6,
+      "judgment": 2.4,
+      "transmission": 7.4
+    },
+    "repos": 3,
+    "focus": 0.335,
+    "consistency": 0.706,
+    "best": 69,
+    "median": 60
   },
   {
     "name": "George Wang",
@@ -413,14 +413,14 @@
     "focus": 0.548,
     "consistency": 1.0,
     "best": 63,
-    "median": 53
+    "median": 54
   },
   {
     "name": "Fabrice Bellard",
     "score": 50,
     "grade": "Formed",
     "dimensions": {
-      "rigour": 5.0,
+      "rigour": 4.8,
       "architecture": 5.6,
       "judgment": 7.6,
       "transmission": 1.9

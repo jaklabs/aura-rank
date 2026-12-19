@@ -238,6 +238,59 @@ def test_scan_reads_tracked_files_not_build_output():
         got = sorted(str(p.relative_to(r)) for p in walk_sources(r))
         assert got == [".gitignore", "src/a.ts"], got
 
+
+# --- spec 0.11.0 (JD, 2026-12-19) --------------------------------------------
+
+FOCUSED = "\n".join(f"def test_{i}():\n    assert f({i}) == {i}" for i in range(6))
+FAT = "\n".join(f"def test_{i}():\n    assert f({i})\n    assert g({i})\n    assert h({i})"
+                 for i in range(2))
+
+
+def test_one_assertion_per_test_is_not_penalised():
+    """Small focused tests used to score lower than a few fat ones: morrell added
+    18 focused tests and its quality fell. Both suites below assert in every test."""
+    a = langs.test_quality(langs.analyze_tests_python(FOCUSED), source_modules=10)
+    b = langs.test_quality(langs.analyze_tests_python(FAT), source_modules=10)
+    assert a["asserting_share"] == b["asserting_share"] == 1.0
+    assert a["quality"] == b["quality"], (a, b)
+
+
+def test_a_failure_word_in_the_name_is_not_an_edge_case():
+    named = ('def test_parse():\n'
+             '    """Rejects invalid, missing and None input."""\n'
+             '    # empty, malformed, timeout, duplicate\n'
+             "    assert parse('42') == 42\n")
+    assert langs.analyze_tests_python(named)["edge_fns"] == 0
+
+
+def test_failure_behaviour_with_a_plain_name_is_an_edge_case():
+    cases = [
+        "def test_parse():\n    with pytest.raises(ValueError):\n        parse('x')\n",
+        "def test_parse():\n    assert parse('') is None\n",
+        "def test_parse():\n    assert total([]) == 0\n",
+        "def test_parse():\n    assert status(bad) == 404\n",
+        "def test_parse():\n    assert clamp(-5) == 0\n",
+    ]
+    for c in cases:
+        assert langs.analyze_tests_python(c)["edge_fns"] == 1, c
+
+
+def test_js_edges_come_from_code_not_comments_or_names():
+    src = """
+// invalid missing null undefined empty -- words in a comment
+test('rejects invalid, missing and null input', () => { assert.equal(add(1, 2), 3); });
+test('adds', () => { assert.throws(() => add('x')); });
+test('sums', () => { assert.equal(sum([]), 0); });
+"""
+    a = langs.analyze_tests_js(src)
+    assert a["test_fns"] == 3 and a["asserting_fns"] == 3, a
+    assert a["edge_fns"] == 2, a
+
+
+def test_a_hollow_js_test_does_not_assert():
+    a = langs.analyze_tests_js("test('a', () => { add(1, 2); });\ntest('b', () => { assert.ok(add(1, 2)); });")
+    assert a["asserting_fns"] == 1, a
+
 if __name__ == "__main__":
     fails = 0
     for name, fn in sorted(globals().items()):

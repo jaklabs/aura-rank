@@ -40,7 +40,7 @@ from pathlib import Path
 
 from . import langs
 
-SPEC_VERSION = "0.10.5"
+SPEC_VERSION = "0.11.0"
 
 
 def stable_hash(text: str) -> str:
@@ -541,7 +541,8 @@ def test_signals(tests: list[Path], source_modules: int, cap: int = 200) -> dict
     touch. All proxies, because the tool never runs anything and therefore
     cannot measure coverage. Stated as proxies in the payload.
     """
-    acc = {"test_fns": 0, "assertions": 0, "edge_fns": 0, "modules": set()}
+    acc = {"test_fns": 0, "assertions": 0, "asserting_fns": 0, "edge_fns": 0,
+           "modules": set()}
     for f in tests[:cap]:
         try:
             text = f.read_text(errors="ignore")
@@ -556,7 +557,7 @@ def test_signals(tests: list[Path], source_modules: int, cap: int = 200) -> dict
             a = langs.analyze_tests_js(text)
         else:
             continue
-        for k in ("test_fns", "assertions", "edge_fns"):
+        for k in ("test_fns", "assertions", "asserting_fns", "edge_fns"):
             acc[k] += a[k]
         acc["modules"] |= a["modules"]
     return langs.test_quality(acc, source_modules)

@@ -394,3 +394,32 @@ Reference movers:
 | Sebastian Ramirez | 81 | 82 |
 | Rich Harris | 76 | 77 |
 | Mike Cao | 74 | 72 |
+
+
+## Spec 0.11.0, 2026-12-19: test depth reads what tests DO (JD's decision)
+
+Two of the open rubric questions, decided by JD:
+
+- **Assertions:** `0.45 * band(assertions_per_test, 0, 3)` became `0.45 * asserting_share`,
+  the share of tests that assert anything. The old form paid for fewer, fatter tests:
+  morrell added 18 focused tests and its quality fell 0.684 -> 0.674. A hollow test still
+  scores zero.
+- **Edge cases:** judged from CODE, not words. A test counts when it expects a throw or
+  rejection, passes or expects null/None/undefined/NaN, uses an empty collection or string,
+  a negative number, or a 4xx/5xx status. Names, docstrings, comments and strings no longer
+  count; in JS the old rule counted failure words anywhere in the FILE. JS tests are now
+  judged per test (declaration to next declaration), which also gives a per-test assert.
+
+Fleet effect, old -> new rigour: trading-bot 3.7 -> 3.9, trading-hub 5.4 -> 5.6,
+morrell-ministries-website 5.4 -> 5.5, jaklabs-crm 6.2 -> 6.3, quarry 6.8 -> 6.9, and
+haslett-website 5.9 -> 5.8 (edge 0.98 -> 0.32: its tests read pages as text; the old 0.98
+was vocabulary). The third question, cadence decay on finished repos, is NOT changed.
+
+| Person | 0.10.5 | 0.11.0 |
+|---|---|---|
+| Hynek Schlawack | 83 | 84 |
+| Simon Willison | 76 | 77 |
+| Rich Harris | 77 | 76 |
+| Mike Cao | 72 | 73 |
+| Anthony Sottile | 66 | 67 |
+| Matt Pocock | 64 | 65 |
