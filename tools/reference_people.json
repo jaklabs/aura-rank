@@ -12,8 +12,8 @@
     "repos": 2,
     "focus": 0.5,
     "consistency": 0.977,
-    "best": 88,
-    "median": 84
+    "best": 87,
+    "median": 83
   },
   {
     "name": "Hynek Schlawack",
@@ -65,7 +65,7 @@
   },
   {
     "name": "Sebastian Ramirez",
-    "score": 81,
+    "score": 82,
     "grade": "Sovereign",
     "dimensions": {
       "rigour": 9.6,
@@ -76,7 +76,7 @@
     "repos": 4,
     "focus": 0.269,
     "consistency": 1.0,
-    "best": 84,
+    "best": 85,
     "median": 77
   },
   {
@@ -128,6 +128,22 @@
     "median": 79
   },
   {
+    "name": "Rich Harris",
+    "score": 77,
+    "grade": "Sealed",
+    "dimensions": {
+      "rigour": 9.6,
+      "architecture": 6.7,
+      "judgment": 6.5,
+      "transmission": 7.9
+    },
+    "repos": 2,
+    "focus": 0.559,
+    "consistency": 1.0,
+    "best": 77,
+    "median": 76
+  },
+  {
     "name": "Armin Ronacher",
     "score": 77,
     "grade": "Sealed",
@@ -176,22 +192,6 @@
     "median": 75
   },
   {
-    "name": "Rich Harris",
-    "score": 76,
-    "grade": "Sealed",
-    "dimensions": {
-      "rigour": 9.5,
-      "architecture": 6.3,
-      "judgment": 7.0,
-      "transmission": 7.8
-    },
-    "repos": 2,
-    "focus": 0.559,
-    "consistency": 1.0,
-    "best": 77,
-    "median": 76
-  },
-  {
     "name": "Peteris Caune",
     "score": 76,
     "grade": "Sealed",
@@ -220,22 +220,6 @@
     "repos": 1,
     "focus": 1.0,
     "consistency": 0.384,
-    "best": 74,
-    "median": 74
-  },
-  {
-    "name": "Mike Cao",
-    "score": 74,
-    "grade": "Sealed",
-    "dimensions": {
-      "rigour": 8.4,
-      "architecture": 8.4,
-      "judgment": 8.4,
-      "transmission": 4.5
-    },
-    "repos": 1,
-    "focus": 1.0,
-    "consistency": 1.0,
     "best": 74,
     "median": 74
   },
@@ -288,13 +272,29 @@
     "median": 73
   },
   {
+    "name": "Mike Cao",
+    "score": 72,
+    "grade": "Sealed",
+    "dimensions": {
+      "rigour": 8.3,
+      "architecture": 7.8,
+      "judgment": 8.4,
+      "transmission": 4.5
+    },
+    "repos": 1,
+    "focus": 1.0,
+    "consistency": 1.0,
+    "best": 72,
+    "median": 72
+  },
+  {
     "name": "Elie Steinbock",
     "score": 72,
     "grade": "Sealed",
     "dimensions": {
       "rigour": 8.4,
-      "architecture": 7.9,
-      "judgment": 8.0,
+      "architecture": 7.6,
+      "judgment": 8.4,
       "transmission": 4.4
     },
     "repos": 1,

@@ -40,7 +40,7 @@ from pathlib import Path
 
 from . import langs
 
-SPEC_VERSION = "0.10.4"
+SPEC_VERSION = "0.10.5"
 
 
 def stable_hash(text: str) -> str:
@@ -58,6 +58,7 @@ SKIP_DIRS = {
     ".git", "node_modules", "venv", ".venv", "env", "__pycache__", "dist",
     "build", ".next", ".nuxt", "target", "vendor", ".terraform", "site-packages",
     ".mypy_cache", ".pytest_cache", ".tox", "coverage", ".idea", ".vscode",
+    "cdk.out", ".serverless", ".aws-sam", ".turbo", ".vercel",
 }
 
 SOURCE_EXT = {
@@ -78,11 +79,18 @@ _TEST_DIR = {"test", "tests", "spec", "specs", "__tests__"}
 _TEST_NAME = re.compile(r"(^|[_.-])(tests?|spec)([_.-]|$)", re.I)
 
 
+# A RUNNER is not a suite: scripts/run-tests.mjs matched the "tests" marker and
+# counted as a test file in jaklabs-website (reported 2026-12-18).
+_RUNNER = re.compile(r"^(?:run[-_]?tests?|tests?[-_]?runner|run[-_]?checks?)$", re.I)
+
+
 def is_test_path(rel: str, lang: str) -> bool:
     """Shell is never a test: run-tests.sh is the runner, not a suite."""
     if lang == "shell":
         return False
     parts = rel.replace("\\", "/").split("/")
+    if _RUNNER.match(parts[-1].rsplit(".", 1)[0]):
+        return False
     if any(d.lower() in _TEST_DIR for d in parts[:-1]):
         return True
     return bool(_TEST_NAME.search(parts[-1].rsplit(".", 1)[0]))
@@ -371,6 +379,22 @@ def walk_sources(repo: Path):
     are somebody else's code and are skipped. Without this a repo that happens to
     contain a clone scores on the clone's tests and typing, not its own.
     """
+    # A git repo is measured by what it TRACKS, not by what is on disk. Walking the
+    # filesystem made a local scan depend on the machine: jaklabs-website read 134
+    # source files with infrastructure/cdk.out/ (gitignored CDK synth output) built
+    # and 109 from a clean checkout of the same commit (2026-12-18). Nested repos
+    # are not listed by ls-files, so a vendored clone stays excluded either way.
+    tracked = _git(repo, "ls-files", "-z") if (repo / ".git").exists() else None
+    if tracked is not None:
+        for rel in tracked.split("\0"):
+            if not rel or any(part in SKIP_DIRS for part in rel.split("/")[:-1]):
+                continue
+            p = repo / rel
+            if p.is_file():          # a tracked file deleted in the working tree
+                yield p
+        return
+    # Not a git repo (or git failed): fall back to the walk, which is the old
+    # behaviour and is no worse than it was.
     for root, dirs, files in os.walk(repo):
         dirs[:] = [
             d for d in dirs

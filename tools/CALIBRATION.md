@@ -373,3 +373,24 @@ failure words, so a suite named for mechanisms reads low regardless of what it e
 test is written more than what it catches. Evidence from 19 Dec: 214 mutation-proven checks
 across verdikt, trading-hub and trading-bot moved rigour +0.2 in total, and trading-hub's
 depth FELL while its coverage rose. Not changed tonight; a rubric decision for JD.
+
+
+## Spec 0.10.5, 2026-12-19: a git repo is measured by what it tracks
+
+Reported by the jaklabs-crm session. The scanner walked the filesystem, so gitignored
+build output counted: jaklabs-website read 134 source files with `infrastructure/cdk.out/`
+built and 109 from a clean checkout of the same commit; jaklabs-crm's test functions read
+952 dirty vs 913 clean. Files now come from `git ls-files` (filesystem walk only for a
+non-git directory), and cdk.out/.serverless/.aws-sam/.turbo/.vercel joined SKIP_DIRS.
+Also: a test RUNNER (run-tests.mjs, run_tests.py, test-runner.js) is no longer a test file.
+
+Known limitation, not fixed: a Python module with a hyphen in its filename (publish-facts.py)
+can only be loaded via importlib, which module_reach does not see.
+
+Reference movers:
+
+| Person | 0.10.4 | 0.10.5 |
+|---|---|---|
+| Sebastian Ramirez | 81 | 82 |
+| Rich Harris | 76 | 77 |
+| Mike Cao | 74 | 72 |

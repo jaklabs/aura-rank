@@ -214,6 +214,30 @@ def test_app_router_entry_files_are_not_reachable_modules():
               "src/pages/page.py", "src/app/lib/layout-utils.ts"]:
         assert not is_app_entry(p), p
 
+
+def test_test_runners_are_not_test_files():
+    from aurarank.scan import is_test_path
+    for p in ["scripts/run-tests.mjs", "scripts/run_tests.py", "tests/test-runner.js"]:
+        assert not is_test_path(p, "javascript"), p
+    assert is_test_path("tests/test_runs.py", "python")
+
+
+def test_scan_reads_tracked_files_not_build_output():
+    """Regression reported by the jaklabs-crm session, 2026-12-18: gitignored
+    build output (cdk.out) counted as source, so a scan depended on the machine."""
+    import subprocess, tempfile, pathlib
+    from aurarank.scan import walk_sources
+    with tempfile.TemporaryDirectory() as d:
+        r = pathlib.Path(d)
+        (r / "src").mkdir(); (r / "src" / "a.ts").write_text("export const a = 1;\n")
+        (r / "out").mkdir(); (r / "out" / "gen.js").write_text("x\n")
+        (r / ".gitignore").write_text("out/\n")
+        for c in (["init", "-q"], ["add", "."], ["-c", "user.email=t@t", "-c", "user.name=t", "commit", "-qm", "a"]):
+            subprocess.run(["git", "-C", d, *c], check=True)
+        (r / "src" / "untracked.ts").write_text("x\n")
+        got = sorted(str(p.relative_to(r)) for p in walk_sources(r))
+        assert got == [".gitignore", "src/a.ts"], got
+
 if __name__ == "__main__":
     fails = 0
     for name, fn in sorted(globals().items()):
